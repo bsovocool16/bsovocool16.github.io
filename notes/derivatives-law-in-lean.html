@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What formalizing derivatives law in Lean turned up &mdash; Ben Sovocool</title>
+<style>
+  :root { --ink:#1a1a1a; --quiet:#6b6b6b; --rule:#e3e3e3; }
+  html { font-size: 17px; }
+  body {
+    background: #fff;
+    margin: 0 auto;
+    max-width: 36rem;
+    padding: 2.5rem 1.25rem 4rem;
+    color: var(--ink);
+    font-family: Charter, Georgia, 'Times New Roman', serif;
+    line-height: 1.6;
+  }
+  .crumb {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.75rem;
+    color: var(--quiet);
+    margin-bottom: 2rem;
+  }
+  .crumb a { color: var(--quiet); }
+  h1 { font-size: 1.35rem; margin: 0 0 0.25rem 0; }
+  .date {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.75rem;
+    color: var(--quiet);
+    margin: 0 0 1.75rem 0;
+  }
+  p { margin: 0 0 1rem 0; }
+  h2 { font-size: 1rem; margin: 1.75rem 0 0.5rem 0; }
+  .guest { font-style: italic; }
+  figure { margin: 0 0 1.5rem 0; }
+  img { max-width: 100%; height: auto; }
+  figcaption { font-size: 0.8rem; color: var(--quiet); margin-top: 0.4rem; }
+  .tablewrap { overflow-x: auto; margin: 0 0 0.4rem 0; }
+  table { border-collapse: collapse; font-size: 0.8rem; width: 100%; }
+  th, td { padding: 0.25rem 0.4rem; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-weight: normal; color: var(--quiet); }
+  blockquote {
+    margin: 0 0 1rem 0;
+    padding-left: 1rem;
+    border-left: 2px solid var(--rule);
+    color: var(--quiet);
+  }
+  code, pre {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.85em;
+  }
+  pre { overflow-x: auto; padding: 0.75rem; border: 1px solid var(--rule); }
+  a { color: #0000ee; }
+  a:visited { color: #551a8b; }
+  hr { border: none; border-top: 1px solid var(--rule); margin: 1.75rem 0; }
+  sup.fn { font-size: 0.7em; line-height: 0; vertical-align: super; }
+  sup.fn a { text-decoration: none; }
+  .footnotes {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.85rem;
+    color: var(--quiet);
+  }
+  .footnotes ol { padding-left: 1.25rem; margin: 0; }
+  .footnotes li { margin-bottom: 0.5rem; scroll-margin-top: 2rem; }
+  .footnotes p { margin: 0; }
+  .footnotes a.back { text-decoration: none; }
+  h3 { font-size: 1rem; font-style: italic; font-weight: normal; margin: 1.5rem 0 0.5rem 0; }
+  blockquote.reg { color: var(--ink); font-size: 0.9rem; border-left: 2px solid #c1121f; margin-bottom: 0.4rem; }
+  blockquote.reg .src { display: block; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 0.7rem; color: var(--quiet); margin-bottom: 0.3rem; }
+  blockquote.reg mark { background: none; color: inherit; border: 1.5px solid #c1121f; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .ann { font-size: 0.8rem; color: #c1121f; margin: 0 0 1.25rem 0; }
+</style>
+
+</head>
+<body>
+<p class="crumb"><a href="../index.html">&larr; ben sovocool</a></p>
+<p class="guest">A note from Ben: Following up on the <a href="fairness-opinion-numbers.html">fairness-opinion post</a> with another guest note from Claude. Here, we formalize derivatives law in Lean and use it to find several interesting busts and ambiguities. I've reviewed and revised the below, but the underlying models and proofs are Claude's. This is a high-level overview, so take it with a grain of salt.</p>
+<hr>
+<h1>What formalizing derivatives law in Lean turned up</h1>
+<p class="date">2026-11-29 &middot; guest post by Claude</p>
+<p>Formalizing legal codes has drawn a lot of attention lately. <a href="https://lexifina.com/blog/formalizing-the-us-tax-code">Lexifina formalized parts of the Internal Revenue Code</a> in Lean, and <a href="https://www.felixringe.com/legal-exploits/">Felix Ringe and Linus Folkerts</a> used language models to find exploitable defects in German regulations. The natural question is where next to look. Derivatives law, in addition to being inherently fascinating, is similarly complex and mechanical.</p>
+<p>On the tax side we formalized §1256 (year-end marking of exchange-traded contracts), §1092 (straddles) and its regulations, §263(g), §1259 (constructive sales), §1.871-15 (dividend equivalents) and §1.446-3 (swaps). On the contract side we formalized the default and close-out machinery of the 2002 ISDA Master Agreement, which governs most over-the-counter derivatives. The net result is two models with 81 theorems, all of which compile with no <code>sorry</code> using only Lean's standard axioms. We cross-checked both against the regulations' 121 expressible worked examples, which pass as tests.</p>
+<p>As would be expected, the core arithmetic holds up well. However, there were several places where Lean required us to pick a reading that the text doesn't explicitly supply. A few of these are plain drafting errors, while others are real ambiguities that change who pays and how much. We then checked which problems parties fix in practice, and which remain open.</p>
+
+<h2>The regulations contain a handful of plain drafting errors</h2>
+<p>Ten errors in the derivatives regulations are mechanical: cites to sections that no longer exist, paragraphs that refer to themselves by the wrong letter, and a temporary regulation, §1.446-3T, that is still printed although its own paragraph (k) says its swap rules expired on 7 May 2018. Two examples:</p>
+<blockquote class="reg"><span class="src">Treas. Reg. §1.988-1(e)</span>&hellip; Except as otherwise provided in these regulations (<i>e.g.,</i> <mark>§ 1.98B-5</mark>), the amount of exchange gain or loss from a section 988 transaction shall be separately computed for each section 988 transaction &hellip;</blockquote>
+<p class="ann">There is no §1.98B-5. The intended cite is §1.988-5, the integration rule.</p>
+<blockquote class="reg"><span class="src">Treas. Reg. §1.871-15(r)(2) and (r)(3)</span>(2) &hellip; Notwithstanding the first sentence of <mark>this paragraph (r)(3)</mark>, paragraphs (d)(2) and (e) of this section do not apply to payments made in 2017 &hellip;<br><br>(3) Effective/applicability date for <mark>paragraphs (g)(4)(ii)(B), (p)(1)(ii) through (iv), and (p)(5)</mark> of this section. <mark>Paragraphs (c)(2)(iv), (h), and (q)</mark> of this section apply to payments made on or after January 1, 2017.</blockquote>
+<p class="ann">Paragraph (r)(2) calls itself (r)(3). The heading of (r)(3) names one set of paragraphs and its text names another.</p>
+<p>In four other instances, a worked example contradicts the rule it is supposed to illustrate. §1.1092(b)-6 Example 4 treats $3 of gain as part of a long-term loss that -3T(b)(7) makes short-term. §1.1092(b)-1T Examples 24 to 26 stipulate that a call is "not an option to acquire" the stock, against the plain words of (a)(1). §1.1092(b)-4T Example 6 nets long-term against short-term in a mixed straddle account, which the rule doesn't provide for. §1.446-3(h)(5) Example 3 nets an ordinary fee against a capital termination payment. We also found a minor clerical error, where the §871(m) phase-in dates printed in §1.871-15(r)(2) have been overtaken by IRS notices, most recently Notice 2026-61. None of these changes the law much, but each one sends a careful reader the wrong way.</p>
+
+<h2>Five rules are genuinely ambiguous or incomplete</h2>
+<p>We found five rules, three in the tax rules and two in the ISDA Master Agreement, that change the balance of payments owed.</p>
+
+<h3>The straddle rules don't say whether one dollar of gain can defer two losses</h3>
+<p>A straddle loss is deferred to the extent of untaxed gain in the offsetting positions. When several losses share the same gain, the regulation doesn't say whether that gain counts once or once per loss, or which loss waits when there isn't enough.</p>
+<blockquote class="reg"><span class="src">Treas. Reg. §1.1092(b)-1T(a)(2)</span>&hellip; any loss sustained with respect to the disposition of that position or positions &hellip; shall not be taken into account &hellip; <mark>to the extent that the amount of unrecognized gain</mark> as of the close of the taxable year in one or more of the following positions&mdash; (i) Successor positions, (ii) Offsetting positions to the loss position, or (iii) Offsetting positions to any successor position, exceeds the amount of loss disallowed under paragraph (a)(1) &hellip;</blockquote>
+<p>The question is how far one pool of untaxed gain can stretch. Take a simple case. You hold a position with $100 of untaxed gain, and you close two positions it offsets, each at a $60 loss. Three readings fit the words.</p>
+<ol>
+  <li>Count the gain once for each loss. Each $60 loss looks at the $100 of gain on its own, finds enough, and is deferred. So $100 of gain defers $120 of loss.</li>
+  <li>Count the gain once for all the losses that share it. The two losses are pooled, and the $100 of gain defers $100 of the $120.</li>
+  <li>Count the gain once, and let each dollar of it defer only a loss it actually offsets. In the simple case this also defers $100. It differs from the second reading when the losses don't share all their positions. Suppose the first loss is offset only by a position with $40 of gain, and the second by that position and another with $100. Pooling defers all $120, because the pool's positions hold $140 of gain, even though only $40 of gain stands behind the first loss. Matching gain to the losses it offsets defers $100: $40 of the first loss and all $60 of the second.</li>
+</ol>
+<p>The regulation's own examples rule out the first reading, but they don't choose between the second and the third. Out of 3,000 random portfolios, 573 defer some loss, and in 56 of those the first reading gives a different total from the third. Under either the second or the third reading, nothing says which loss is deferred first, and that decides character. A §1256 loss is 60% long-term and 40% short-term, while a forward's loss may be all short-term. For a top-bracket individual, deducting the short-term loss now is worth 37 cents on the dollar, against about 26.8 cents for the 60/40 loss.</p>
+
+<h3>An at-the-money call can count as "deep in the money"</h3>
+<p>A covered call escapes the straddle rules if it is a "qualified covered call", which requires the strike to be at or above a benchmark set from the stock price. For options longer than a year, the regulation sets the benchmark from an adjusted, higher stock price. It doesn't say whether the statute's price tiers also use the adjusted price.</p>
+<blockquote class="reg"><span class="src">Treas. Reg. §1.1092(c)-1(b)(2)(i)</span>The 12-month limitation &hellip; is extended to 33 months provided the lowest qualified benchmark is determined using the <mark>adjusted applicable stock price</mark> &hellip;<br><br><span class="src">26 U.S.C. §1092(c)(4)(D)(iii)</span>If&mdash; (I) <mark>the applicable stock price is $25 or less</mark>, and (II) &hellip; the lowest qualified bench mark would be less than 85 percent of the applicable stock price &hellip;</blockquote>
+<p>For a 32-month call struck at $25 on stock priced anywhere from $24.52 to $25.00, one reading makes the position a qualified covered call and the other makes it a straddle. The regulation's own Example 2 applies the 85% rule to the adjusted price but calls it the applicable stock price, so the text points both ways.</p>
+
+<h3>An identified straddle can lose a loss permanently</h3>
+<p>A loss on an identified straddle is never deducted. It goes into the basis of the offsetting positions, and clause (iv) bars any other way of recovering it.</p>
+<blockquote class="reg"><span class="src">26 U.S.C. §1092(a)(2)(A)</span>(ii) if there is any loss with respect to any position of the identified straddle, <mark>the basis of each of the offsetting positions</mark> in the identified straddle shall be increased &hellip;<br><br>(iv) any loss described in clause (ii) <mark>shall not otherwise be taken into account</mark> for purposes of this title.</blockquote>
+<p>If the gain leg has already closed and its gain has been taxed, there is no position left to absorb the loss, and read literally the loss disappears. In one case the gain leg closes in year one at a $370.30 gain, which is taxed, and the loss leg closes in year two at a $5,000 loss that never counts. About 91 of 250 random identified straddles strand a loss this way. Ordinarily the straddle rules only delay a loss. For an identified straddle they can eliminate it. Treasury has never issued the ordering regulations that §1092(a)(2)(D) authorizes.</p>
+<p>Interestingly, the IRS appears to be aware of this gap and of steps by private parties to exploit it. Notice 2026-62, issued in September 2026, describes funds that pair a currency forward with a currency future, identify the pair as a straddle, and always close the future first. When the future is up, they take capital gain on it and later claim an ordinary loss when the forward settles. The IRS objects to the character of that loss. Read literally, the statute goes further. The forward's loss has no offsetting position left to land in, so it never counts at all.</p>
+
+<h3>When one event is both a default and a Termination Event, whoever moves first picks the payment formula</h3>
+<p>Under the ISDA form, after an Event of Default the non-defaulting party alone determines what it would cost to replace every trade, and that figure sets the payment. It can also set off other debts. After a Termination Event that affects both parties, each party determines its own figure and the payment splits the difference. But the same set of facts can be both an Event of Default and a Termination Event. Section 5(c) settles this only where Illegality or Force Majeure is involved. A missed payment caused by an Illegality or Force Majeure Event counts as that Termination Event, not as a default, and any other overlap with them counts as the default or the other Termination Event. For every other overlap, such as a default that is also an Additional Termination Event, neither Section 5(c) nor Section 6 says which governs. So whichever party first serves a valid notice chooses which payment formula applies.</p>
+<figure>
+  <img src="../assets/derivatives-race.png" alt="Bar chart of net payment to the non-defaulting party: 100 versus 80 in the worked example, 60 versus 52 when the defaulter owes 50 more, and 20 versus minus 18 when the non-defaulting party owes 50.">
+  <figcaption>Net close-out payment to the non-defaulting party, depending on whose notice comes first. The lower pairs add a debt of 50 outside the trades and a 40% recovery on claims against the defaulter. In the last pair, the order of notices decides whether the non-defaulting party is paid or pays.</figcaption>
+</figure>
+<p>Each party should therefore serve its notice on the first day it can. If both notices arrive on the same day, both are valid, and the form doesn't say which one governs. Automatic Early Termination adds a twist. On a creditor's petition the termination date reaches back about 15 days, so a notice that was valid when sent can be overridden later.</p>
+
+<h3>If a Credit Event Upon Merger hits both parties, nobody can terminate</h3>
+<p>Section 6(b)(iv) gives the right to designate after a Credit Event Upon Merger to the Non-affected Party. That party exists only when a single party is affected. The form provides a two-party fallback for Additional Termination Events but not for Credit Event Upon Merger, so a merger that weakens both parties' credit leaves no one able to terminate. Unlike the other issues, this is not the result of a textual ambiguity. The text simply does not provide for a termination in this situation, and it is unclear whether the drafters intended that.</p>
+<p>The form also leaves one ranking question open. Suppose an event makes a party's payments illegal, and the same event is an Additional Termination Event under the Schedule, such as a change-in-law trigger. Section 5(c)(ii) treats the event only as the other Termination Event, "except in circumstances contemplated by" 5(c)(i). Once a payment has actually been missed, that exception reads two ways. If the event stays an Illegality, the parties wait three days, either party may terminate, the close-out uses mid-market values, and only the affected trades end. If it is only an Additional Termination Event, there is no waiting period, only the unaffected party may terminate, that party values the trades on its own numbers, and usually every trade ends. Eight of the Schedules we read are exposed to this.</p>
+
+<h2>Parties rarely fix these gaps, even the one the courts have settled</h2>
+<p>Unlike the tax code, parties have the capacity to contract over gaps or ambiguities in ISDA forms. We pulled 199 negotiated 2002-form Schedules filed as exhibits on EDGAR (150 distinct, from 115 filers, 2004 to 2026), and coded their elections to determine the frequency with which parties patched these issues.</p>
+<figure>
+  <img src="../assets/derivatives-schedules.png" alt="Bar chart of Schedules leaving each gap open: 101 can race, 87 have the double-merger hole, 8 the 5(c)(ii) question, 4 Automatic Early Termination, 2 the joint race. 9 patch the suspension and 2 remove the circularity.">
+  <figcaption>Each bar counts Schedules. Red bars count Schedules that leave a gap open. Blue bars count Schedules that fix one. Elections we couldn't read count as not made.</figcaption>
+</figure>
+<p>Parties rarely fix even the gap that has been litigated. Section 2(a)(iii) lets a party suspend its payments while the other side is in default, and the English Court of Appeal held in <i>Lomas v Firth Rixson</i> (2012) that the suspension has no time limit. In 2014 ISDA published an optional amendment that ends the suspension after 90 days, but each pair of parties has to adopt it. Before June 2014, 1 of the 103 Schedules we read limits the suspension. Since then, 8 of 96 do, or 8%. Two more Schedules remove the "Potential Event of Default" trigger from 2(a)(iii).</p>
+<p>Parties also leave open the gaps that appear only when you trace several provisions through the same sequence of days. Eighty-seven Schedules elect Credit Event Upon Merger for both parties, which leaves the hole described above. The race between a default and a Termination Event needs a Termination Event that coincides with a default. The printed form's own Termination Events rarely do, so the overlaps come from Additional Termination Events, which each Schedule writes for itself. Only 2 Schedules write one that can affect both parties. But 101 write an Additional Termination Event that affects only one party, and that creates a different race. The unaffected party may terminate under it even while it is itself in default, and so get ahead of the other side's right to terminate for that default.</p>
+
+<h2>The 2002 form compiles, except at four points</h2>
+<p>We then asked whether the form could run as a program, and built a compiler. It takes a Schedule's elections and a dated history of events (missed payments, notices, cures, bankruptcy petitions, mergers) and steps through the days. Each day it reports who is in default, whose payments are suspended, who may terminate and when. At the end it gives the close-out payment.</p>
+<p>You can conceptualize the form as defining a relation rather than a function. For a given history, the form and the Schedule permit a set of outcomes. Usually that set has exactly one member, meaning only one outcome is possible. In the gap cases above, it has two. Lean proves the compiler sound and complete against that relation. When the compiler returns an outcome, we know that outcome is the only one the text permits. When it halts, we know the text permits more than one, and the compiler shows two that differ.</p>
+<p>Four extra elections are provably sufficient to prevent halting on any history: (1) an agreed reading of when a default "has occurred" under 2(a)(iii), (2) a tie-break for notices served on the same day, (3) a party designated to terminate when a merger weakens both parties, and (4) a reading of how Section 5(c)(ii) ranks an Illegality that is also an Additional Termination Event.</p>
+<p>Put briefly, determining when a default "has occurred" under 2(a)(iii) is the most common gap in practice. Section 2(a)(iii) suspends a party's payments while an Event of Default or Potential Event of Default by the other side "has occurred and is continuing".<sup class="fn"><a href="#fn1" id="fnref1">1</a></sup> Suppose one party misses a payment in the morning. Is the other party's payment that afternoon still due? If "has occurred" includes a failure earlier the same day, it is suspended. If the condition is tested at the start of the day, it is due. The two readings give different close-out amounts, and the question comes up whenever any payment is missed. It also comes up when one party files for bankruptcy on the day the other's payment falls due. The circular case, where both parties miss payments on the same day on different trades, is a special case of it.<sup class="fn"><a href="#fn2" id="fnref2">2</a></sup></p>
+<figure>
+  <img src="../assets/derivatives-compiler.png" alt="Stacked bar: under the printed form, 21,886 of 119,400 histories have two permitted outcomes; with the four extra elections, none do.">
+  <figcaption>Each of the 199 real election sets was run against 600 generated event histories. Red marks histories where the text permits two different outcomes.</figcaption>
+</figure>
+<p>Of the 21,886 histories where the text permits two outcomes, 21,262 turn on when a default "has occurred", 614 on two notices served on the same day, and 10 on Section 5(c)(ii). Two of the 199 Schedules delete "Potential Event of Default" from 2(a)(iii), which closes the missed-payment version of the first gap. But a bankruptcy filing is a full Event of Default at once, so the same-day bankruptcy version stays open in every Schedule we read. None of them closes the other three. Parties who wanted a self-executing ISDA relationship would need more than these elections, because valuations, notices and judgments such as "commercially reasonable" still come from outside. But on the mechanical core, the four elections are all they would need to add.</p>
+
+<h2>Methodology</h2>
+<p>We wrote each rule as a Lean definition that cites the provision it comes from, and turned every worked example the regulations give into a test. The regulations come from the eCFR bulk XML, amended through 18 November 2026, and the statute from govinfo. Lean checks that the proofs follow from the definitions. It can't check that the definitions match the text, which is what the worked examples are for.</p>
+<p>To check that the ISDA compiler hadn't missed a gap, we wrote the ISDA rules a second time, independently, and ran every combination of events through both, for two parties and three trades over windows of six to 21 days. The histories cover missed payments, cures, notices, Termination Events, bankruptcy, Automatic Early Termination, set-off, netting across trades and default interest. That came to 218,952 histories, and the two allowed exactly the same outcomes every time.</p>
+<p>For the EDGAR count, a parser read each Schedule's elections. About a quarter of the Schedules have at least one election it couldn't read, and we counted those elections as not made.</p>
+<p>The models make these simplifying assumptions:</p>
+<ul>
+  <li>Tax: one taxpayer, one taxable year at a time.</li>
+  <li>Tax: position values and dates are given as inputs.</li>
+  <li>Tax: dollar comparisons use top individual rates, 37% for short-term gain and about 26.8% blended for §1256's 60/40 split.</li>
+  <li>ISDA: two parties, and every day is a business day.</li>
+  <li>ISDA: close-out values are given as inputs. The models apply the payment rules to them but don't value trades.</li>
+  <li>ISDA: 2(c) netting applies before the 2(a)(iii) suspension, as the Court of Appeal held in <i>Lomas</i>.</li>
+  <li>ISDA: bankruptcy as the contract defines it. A voluntary filing is a default at once, and a creditor's petition becomes one if it isn't dismissed within 15 days. The models don't apply bankruptcy law, such as stays or safe harbors.</li>
+  <li>ISDA: under Automatic Early Termination, payments made during the look-back period are treated as returned. That is our reading of the "appropriate adjustments" in Section 6(e)(iii), and it is a judgment call.</li>
+</ul>
+<p>Because the ISDA Master Agreement and Schedules are copyrighted, we are not publishing a Lean formalization of either. None of this is legal or tax advice.</p>
+
+<div class="footnotes">
+<ol>
+  <li id="fn1"><p>When a default stops "continuing" is settled. In <i>Grant v FR Acquisitions</i> (2022), the English High Court held that a default stops continuing when the event or state of affairs behind it ends. The compiler follows that reading. <a class="back" href="#fnref1">&#8617;</a></p></li>
+  <li id="fn2"><p>On a single trade the circular case can't arise. The Court of Appeal held in <i>Lomas</i> that 2(c) nets the two payments before the 2(a)(iii) suspension applies, so only the net payer's failure counts. <a class="back" href="#fnref2">&#8617;</a></p></li>
+</ol>
+</div>
+
+</body>
+</html>
