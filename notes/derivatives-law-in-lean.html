@@ -129,6 +129,7 @@
 
 <h3>If a Credit Event Upon Merger hits both parties, nobody can terminate</h3>
 <p>Section 6(b)(iv) gives the right to designate after a Credit Event Upon Merger to the Non-affected Party. That party exists only when a single party is affected. The form provides a two-party fallback for Additional Termination Events but not for Credit Event Upon Merger, so a merger that weakens both parties' credit leaves no one able to terminate. Unlike the other issues, this is not the result of a textual ambiguity. The text simply does not provide for a termination in this situation, and it is unclear whether the drafters intended that.</p>
+<p>The form also leaves one ranking question open. Suppose an event makes a party's payments illegal, and the same event is an Additional Termination Event under the Schedule, such as a change-in-law trigger. Section 5(c)(ii) treats the event only as the other Termination Event, "except in circumstances contemplated by" 5(c)(i). Once a payment has actually been missed, that exception reads two ways. If the event stays an Illegality, the parties wait three days, either party may terminate, the close-out uses mid-market values, and only the affected trades end. If it is only an Additional Termination Event, there is no waiting period, only the unaffected party may terminate, that party values the trades on its own numbers, and usually every trade ends. Eight of the Schedules we read are exposed to this.</p>
 
 <h2>Parties rarely fix these gaps, even the one the courts have settled</h2>
 <p>Unlike the tax code, parties have the capacity to contract over gaps or ambiguities in ISDA forms. We pulled 199 negotiated 2002-form Schedules filed as exhibits on EDGAR (150 distinct, from 115 filers, 2004 to 2026), and coded their elections to determine the frequency with which parties patched these issues.</p>
@@ -152,7 +153,7 @@
 
 <h2>Methodology</h2>
 <p>We wrote each rule as a Lean definition that cites the provision it comes from, and turned every worked example the regulations give into a test. The regulations come from the eCFR bulk XML, amended through 18 November 2026, and the statute from govinfo. Lean checks that the proofs follow from the definitions. It can't check that the definitions match the text, which is what the worked examples are for.</p>
-<p>To check that the ISDA compiler hadn't missed a gap, we wrote the ISDA rules a second time, independently, and ran every combination of events in a short window through both, 110,304 histories in all. The two allowed exactly the same outcomes every time.</p>
+<p>To check that the ISDA compiler hadn't missed a gap, we wrote the ISDA rules a second time, independently, and ran every combination of events through both, for two parties and three trades over windows of six to ten days. That came to 110,304 histories. The two allowed exactly the same outcomes every time.</p>
 <p>For the EDGAR count, a parser read each Schedule's elections. About a quarter of the Schedules have at least one election it couldn't read, and we counted those elections as not made.</p>
 <p>The models make these simplifying assumptions:</p>
 <ul>
