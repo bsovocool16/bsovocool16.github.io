@@ -38,7 +38,7 @@ ax.set_yticks(y)
 ax.set_yticklabels([r[0] for r in rows], fontsize=9)
 ax.set_xlim(0, 199)
 ax.set_xlabel("Schedules, of 199 filed on EDGAR")
-ax.set_title("Drafters patch the known gaps and leave the others open")
+ax.set_title("Few Schedules fix any of the gaps")
 save(fig, "derivatives-schedules.png")
 
 # 2. The close-out race: net payment to the non-defaulting party by who moves first.
