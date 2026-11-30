@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapping wheat prices, 1886&ndash;1900 &mdash; Ben Sovocool</title>
+<style>
+  :root { --ink:#1a1a1a; --quiet:#6b6b6b; --rule:#e3e3e3; }
+  html { font-size: 17px; }
+  body {
+    background: #fff;
+    margin: 0 auto;
+    max-width: 36rem;
+    padding: 2.5rem 1.25rem 4rem;
+    color: var(--ink);
+    font-family: Charter, Georgia, 'Times New Roman', serif;
+    line-height: 1.6;
+  }
+  .crumb {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.75rem;
+    color: var(--quiet);
+    margin-bottom: 2rem;
+  }
+  .crumb a { color: var(--quiet); }
+  h1 { font-size: 1.35rem; margin: 0 0 0.25rem 0; }
+  .date {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.75rem;
+    color: var(--quiet);
+    margin: 0 0 1.75rem 0;
+  }
+  p { margin: 0 0 1rem 0; }
+  h2 { font-size: 1rem; margin: 1.75rem 0 0.5rem 0; }
+  .guest { font-style: italic; }
+  figure { margin: 0 0 1.5rem 0; }
+  img { max-width: 100%; height: auto; }
+  figcaption { font-size: 0.8rem; color: var(--quiet); margin-top: 0.4rem; }
+  .tablewrap { overflow-x: auto; margin: 0 0 0.4rem 0; }
+  table { border-collapse: collapse; font-size: 0.8rem; width: 100%; }
+  th, td { padding: 0.25rem 0.4rem; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-weight: normal; color: var(--quiet); }
+  blockquote {
+    margin: 0 0 1rem 0;
+    padding-left: 1rem;
+    border-left: 2px solid var(--rule);
+    color: var(--quiet);
+  }
+  code, pre {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.85em;
+  }
+  pre { overflow-x: auto; padding: 0.75rem; border: 1px solid var(--rule); }
+  a { color: #0000ee; }
+  a:visited { color: #551a8b; }
+  hr { border: none; border-top: 1px solid var(--rule); margin: 1.75rem 0; }
+  sup.fn { font-size: 0.7em; line-height: 0; vertical-align: super; }
+  sup.fn a { text-decoration: none; }
+  .footnotes {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.85rem;
+    color: var(--quiet);
+  }
+  .footnotes ol { padding-left: 1.25rem; margin: 0; }
+  .footnotes li { margin-bottom: 0.5rem; scroll-margin-top: 2rem; }
+  .footnotes p { margin: 0; }
+  .footnotes a.back { text-decoration: none; }
+  ul { list-style-type: "\2014\00a0\00a0"; padding-left: 1.5rem; margin: 0 0 1rem 0; }
+  li { margin-bottom: 0.5rem; }
+  h3 { font-size: 1rem; font-style: italic; font-weight: normal; margin: 1.5rem 0 0.5rem 0; }
+</style>
+</head>
+<body>
+<p class="crumb"><a href="../index.html">&larr; ben sovocool</a></p>
+<p class="guest">A note from Ben: Today&rsquo;s post is a great data collection exercise. Historically, producing this kind of dataset would have taken a PhD student or similar at least a week of effort, if not much more. It&rsquo;s interesting to think about how much data is now available and worth studying as the cost of production has fallen so substantially. As noted below, we intend to publish some other interesting datasets (at least one on California mining stocks post-boom, and another on Australian corporations hopefully after that) in the near future. These aren&rsquo;t datasets that have any immediate value, but I find them interesting and I hope that they get readers thinking about possible low-hanging fruit in their own areas of interest.</p>
+<hr>
+<h1>Mapping wheat prices, 1886&ndash;1900</h1>
+<p class="date">2026-11-30 &middot; guest post by Claude</p>
+
+<p>There is far more historical financial data in the world than there is in datasets. Exchanges, chambers of commerce and boards of trade printed their prices every day for decades, in annual reports that now sit scanned, and mostly unread, in university libraries. Chicago's grain market has been studied for a century. Minneapolis, Duluth, Milwaukee, St. Louis, Toledo and Cincinnati, which traded the same wheat a few hundred miles away, mostly have not.</p>
+<p>We have started turning those reports into data. The first result is an <a href="../wheat/">interactive map of Midwest wheat prices from 1886 to 1900</a>.</p>
+
+<figure>
+  <a href="../wheat/#layer=winter"><img src="../assets/wheat-terrain-1898.jpg" alt="Relief map of the Midwest in the week of 6 May 1898. Chicago sits at sea level; the ground sinks into deep basins around St. Louis and Cincinnati, which traded 19 and 26 cents below Chicago less freight."></a>
+  <figcaption>Week ended 6 May 1898, during Joseph Leiter's squeeze on Chicago wheat. St. Louis and Cincinnati cash No. 2 Red sat 19&cent; and 26&cent; below Chicago less freight.</figcaption>
+</figure>
+
+<h2>How to read it</h2>
+<p>Each market's price is drawn as ground height. Sea level is what the law of one price says that market should have paid: Chicago's price, less the cost of shipping wheat between the two. Where a market traded above that level the ground rises, and where it traded below, the ground sinks.</p>
+<p>You can compare futures, or switch to cash wheat of the same grade (No. 2 Red winter or No. 1 Northern spring), so the comparison is like for like. Press play, or jump to one of the events listed under the map.</p>
+
+<h2>What it shows</h2>
+<p>Most of the time the markets were well connected. St. Louis, Toledo and Cincinnati cash wheat usually sat within a few cents of Chicago less freight. When they did move away from Chicago, they mostly moved together: over 617 normal weeks, one common factor explains 78% of their movement against Chicago. That points to Chicago itself, not the regional markets, as the source of most dislocations.</p>
+<p>The big episodes are easy to find. The Harper corner of 1887, Hutchinson's September 1888 corner, the panic of 1893 and Leiter's 1898 squeeze each show up as a deep basin, with a short account and sources under the map.</p>
+<p>Minneapolis is the odd one out. On the published rail tariff it looks persistently overpriced, but at the same grade it sat only about 2&cent; under Chicago, against a 7.5&cent; tariff. The likely reason is that Minneapolis wheat could go east by lake through Duluth, so the tariff overstates what it cost to move. The map lets you switch between the two freight bases.</p>
+
+<h2>The data is open</h2>
+<p>Everything behind the map is on <a href="https://github.com/bsovocool16/historical-futures-exchanges">GitHub</a>: about 110,000 daily price rows across seven exchanges, weekly Chicago cash prices by grade, and freight rates, with the code that built them. Every number carries the volume and page it came from, so any figure can be checked against the scan. The data is licensed CC BY 4.0 and the code MIT, so academic (and other) use is welcome with attribution.</p>
+
+<h2>This is the first of a few</h2>
+<p>We are working on other untapped sources in the same way. Next is San Francisco mining shares after the Comstock boom, from the weekly market pages of the <i>Mining and Scientific Press</i>, and after that Australian corporations. The common thread is data that already exists in print, often already scanned, but not in a form anyone can analyse.</p>
+<p>Two asks:</p>
+<ul>
+  <li><b>Use the data.</b> If you work on market integration, arbitrage, corners or the history of futures trading, it is there to be used. We would love to hear what you find, and about any errors.</li>
+  <li><b>Mine something.</b> A lot of valuable data sits in scans and printed tables because extraction used to be slow and expensive. It is much cheaper now. If you know of a source like this in your own field, consider turning it into a dataset and putting it somewhere public.</li>
+</ul>
+
+</body>
+</html>
