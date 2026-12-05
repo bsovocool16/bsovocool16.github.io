@@ -350,3 +350,48 @@ print(json.dumps({
     "median_pct_51_100": [round(f(g[(y, "51-100")]["median_pct_wavg"]), 1) for y in ("2006", "2011", "2015", "2025")],
     "between_share_pct_scale": {y: round(f(g[(y, "Top 6")]["between_share_pct_scale"]), 3) for y in ("2006", "2011", "2015", "2019", "2024", "2025")},
 }, indent=1))
+
+# ---- 10. the squeeze: top-14 share of firm jobs, by firm size ---------------
+def share(col_fn, tier_fn, yrs):
+    out = []
+    for y in yrs:
+        rs = [r for r in sy if int(r["class_year"]) == y]
+        tot = sum(col_fn(r) for r in rs)
+        out.append(100 * sum(col_fn(r) for r in rs if tier_fn(r)) / tot)
+    return out
+yy = list(range(2010, 2025))
+big = lambda r: f(r["jobs_501plus"]) or 0
+midf = lambda r: (f(r["jobs_251_500"]) or 0) + (f(r["jobs_101_250"]) or 0)
+t14 = lambda r: r["tier"] == "T14"
+t51 = lambda r: r["tier"] == "Ranks 51-100"
+fig, ax = plt.subplots(figsize=(7, 3.8))
+ax.axvspan(2010.5, 2012.5, color="gray", alpha=0.12)
+ax.plot(yy, share(big, t14, yy), color="C0", lw=2, label="top 14's share of 501+ firm jobs")
+ax.plot(yy, share(midf, t14, yy), color="C0", lw=2, ls="--", label="top 14's share of 101-500 firm jobs")
+ax.plot(yy, share(midf, t51, yy), color="C1", lw=2, ls="--", label="ranks 51-100's share of 101-500 firm jobs")
+ax.text(2011.5, 3, "trough", ha="center", fontsize=8, color="gray")
+ax.set_ylim(0, 62); ax.set_ylabel("% of all such jobs")
+ax.legend(fontsize=8, frameon=False, loc="upper right")
+ax.set_title("In the trough the top 14 took more of every tier; in the boom they left")
+save(fig, "biglaw-squeeze.png")
+SQ = {"t14_big": [round(v, 1) for v in share(big, t14, [2010, 2011, 2024])], "t14_mid": [round(v, 1) for v in share(midf, t14, [2010, 2011, 2012, 2024])],
+      "r51_mid": [round(v, 1) for v in share(midf, t51, [2010, 2011, 2012, 2024])]}
+
+# ---- 11. what a better-ranked school costs ---------------------------------
+cg = rows("cost_by_group.csv")
+CPI = 1.395  # CPI-U annual average 2024 / 2011
+fig, ax = plt.subplots(figsize=(7, 3.4))
+GO = ["Top 6", "7-14", "15-30", "31-50", "51-100", "Unranked"]
+v11 = [f(next(r for r in cg if r["year"] == "2011" and r["group"] == g_)["net_coa_typ"]) * CPI / 1000 for g_ in GO]
+v24 = [f(next(r for r in cg if r["year"] == "2024" and r["group"] == g_)["net_coa_typ"]) / 1000 for g_ in GO]
+x = range(len(GO))
+ax.bar([i - 0.2 for i in x], v11, 0.4, color="lightgray", label="2011 (in 2024 dollars)")
+ax.bar([i + 0.2 for i in x], v24, 0.4, color="C0", label="2024")
+for i, v in enumerate(v24):
+    ax.text(i + 0.2, v + 1.5, f"${v:.0f}k", ha="center", fontsize=8)
+ax.set_xticks(list(x)); ax.set_xticklabels(["top 6", "7-14", "15-30", "31-50", "51-100", "unranked"])
+ax.set_ylabel("net cost of a year, $ thousands"); ax.set_ylim(0, 115)
+ax.legend(fontsize=8, frameon=False, loc="upper right")
+ax.set_title("The top got pricier; everyone else got cheaper")
+save(fig, "biglaw-cost.png")
+print(json.dumps({"squeeze": SQ, "cost_2011_real": [round(v) for v in v11], "cost_2024": [round(v) for v in v24]}))
