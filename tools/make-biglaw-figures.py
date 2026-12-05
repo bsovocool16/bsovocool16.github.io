@@ -1,0 +1,250 @@
+"""Figures for the BigLaw-through-the-crash guest post (notes/biglaw-through-the-crash.html).
+
+Plain matplotlib defaults, matching the other charts on the site.
+Run:  python tools/make-biglaw-figures.py
+Reads tools/biglaw/*.csv (built in the study's own pipeline from ABA Required
+Disclosures, NALP national figures and archived National Law Journal tables)
+and writes PNGs into assets/. Prints the headline numbers the post quotes.
+"""
+import csv
+import json
+from collections import defaultdict
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import Polygon
+from matplotlib.lines import Line2D
+
+OUT = "assets/"
+IN = "tools/biglaw/"
+
+
+def rows(name):
+    return list(csv.DictReader(open(IN + name)))
+
+
+def f(v):
+    return float(v) if v not in (None, "") else None
+
+
+def save(fig, name):
+    fig.tight_layout()
+    fig.savefig(OUT + name, dpi=150)
+    plt.close(fig)
+
+
+national = rows("national.csv")
+sy = rows("school_year.csv")
+ss = rows("school_summary.csv")
+bo = rows("band_outcomes.csv")
+small = {r["school"] for r in ss if r["small_n"] == "True"}
+mid = lambda r: r["tier"] in ("Ranks 15-30", "Ranks 31-50")
+
+
+def pooled(rs, lo, hi):
+    j = g = 0.0
+    for r in rs:
+        if lo <= int(r["class_year"]) <= hi:
+            j += f(r["jobs_501plus"]) or 0
+            g += f(r["total_grads"]) or 0
+    return 100 * j / g if g else None
+
+
+# ---- headline numbers -------------------------------------------------------
+nat = {int(r["class_year"]): r for r in national}
+syk = [r for r in sy if r["school"] not in small]
+
+
+def kept(filt):
+    rs = [r for r in syk if filt(r)]
+    return 100 * pooled(rs, 2011, 2012) / pooled(rs, 2017, 2019)
+
+
+K = {
+    "peak_jobs_2008": f(nat[2008]["jobs_501plus"]),
+    "trough_jobs_2011": f(nat[2011]["jobs_501plus"]),
+    "kept_all_ranked": kept(lambda r: r["rank"] != ""),
+    "kept_t14": kept(lambda r: r["tier"] == "T14"),
+    "kept_51_100": kept(lambda r: r["tier"] == "Ranks 51-100"),
+    "kept_15_50_regional": kept(lambda r: mid(r) and r["reach"] == "Regional"),
+    "kept_15_50_national": kept(lambda r: mid(r) and r["reach"] == "National"),
+}
+
+# ---- 1. national 501+ jobs --------------------------------------------------
+yrs = sorted(nat)
+fig, ax = plt.subplots(figsize=(7, 3.6))
+ax.axvspan(2009.5, 2013.5, color="gray", alpha=0.12)
+ax.bar(yrs, [f(nat[y]["jobs_501plus"]) for y in yrs],
+       color=["C1" if 2010 <= y <= 2013 else "C0" for y in yrs])
+ax.text(2011.5, 7000, "crash", ha="center", fontsize=9, color="gray")
+ax.set_ylabel("entry-level jobs at 501+ lawyer firms")
+ax.set_xticks(range(2000, 2025, 4))
+ax.set_title("BigLaw hiring fell 44% from 2008 to 2011")
+save(fig, "biglaw-national.png")
+
+# ---- 2. group lines with pre-crash estimates --------------------------------
+groups = [
+    ("T14", lambda r: r["tier"] == "T14", "C0"),
+    ("15-50 national", lambda r: mid(r) and r["reach"] == "National", "C2"),
+    ("15-50 regional", lambda r: mid(r) and r["reach"] == "Regional", "C1"),
+    ("51-100 regional", lambda r: r["tier"] == "Ranks 51-100" and r["reach"] == "Regional", "C3"),
+    ("all ABA schools", lambda r: True, "gray"),
+]
+g1011 = defaultdict(float)
+for r in sy:
+    if r["class_year"] in ("2010", "2011"):
+        g1011[r["school"]] += (f(r["total_grads"]) or 0) / 2
+
+fig, ax = plt.subplots(figsize=(7, 4.2))
+ax.axvspan(2010.5, 2012.5, color="gray", alpha=0.12)
+ax.axvspan(2016.5, 2019.5, color="gray", alpha=0.06)
+group_est = {}
+for name, filt, col in groups:
+    if name == "all ABA schools":
+        e05 = f(nat[2005]["pct_grads_501plus"])
+        epk = (f(nat[2007]["pct_grads_501plus"]) + f(nat[2008]["pct_grads_501plus"])) / 2
+    else:
+        s = [r for r in ss if filt(r) and r["pct_501_peak_est"] and r["school"] in g1011]
+        w = sum(g1011[r["school"]] for r in s)
+        e05 = sum(g1011[r["school"]] * f(r["pct_501_2005_est"]) for r in s) / w
+        epk = sum(g1011[r["school"]] * f(r["pct_501_peak_est"]) for r in s) / w
+    rs = [r for r in sy if filt(r)]
+    xs = list(range(2010, 2025))
+    ys = [pooled(rs, y, y) for y in xs]
+    group_est[name] = (e05, epk, ys[1:3])
+    ls = "--" if name == "all ABA schools" else "-"
+    ax.plot(xs, ys, color=col, lw=2 if ls == "-" else 1.5, ls=ls, label=name)
+    ax.plot([2005, 2007.5, 2010], [e05, epk, ys[0]], color=col, lw=1, ls=":")
+    ax.scatter([2005, 2007.5], [e05, epk], facecolor="white", edgecolor=col, zorder=3, s=22)
+ax.text(2007.5, 1, "peak\n(est.)", ha="center", fontsize=8, color="gray")
+ax.text(2011.5, 1, "trough", ha="center", fontsize=8, color="gray")
+ax.text(2018, 1, "normal", ha="center", fontsize=8, color="gray")
+ax.set_xticks([2005, 2007.5, 2010, 2012, 2014, 2016, 2018, 2020, 2022, 2024])
+ax.set_xticklabels(["2005", "07-08", "2010", "", "2014", "", "2018", "", "2022", ""])
+ax.set_ylabel("% of all graduates at 501+ firms")
+ax.set_ylim(0)
+ax.legend(fontsize=8, loc="upper left", frameon=False)
+ax.set_title("BigLaw share of graduates, by school group")
+save(fig, "biglaw-groups.png")
+
+# ---- 3. share kept at the trough, vs peak and vs normal ----------------------
+tr = defaultdict(lambda: [0.0, 0.0])
+for r in sy:
+    if r["class_year"] in ("2011", "2012"):
+        tr[r["school"]][0] += f(r["jobs_501plus"]) or 0
+        tr[r["school"]][1] += f(r["total_grads"]) or 0
+bars = []
+for t in ["T14", "Ranks 15-30", "Ranks 31-50", "Ranks 51-100"]:
+    for rc in ["National", "Mixed", "Regional"]:
+        rs = [r for r in ss if r["tier"] == t and r["reach"] == rc and r["school"] not in small]
+        peak = None
+        rp = [r for r in rs if r["pct_501_peak_est"] and r["school"] in tr]
+        if len(rp) >= 3:
+            pk = sum(f(r["pct_501_peak_est"]) / 100 * tr[r["school"]][1] for r in rp)
+            peak = 100 * sum(tr[r["school"]][0] for r in rp) / pk
+        rsy = [r for r in syk if r["tier"] == t and r["reach"] == rc]
+        n = len({r["school"] for r in rsy})
+        norm = 100 * pooled(rsy, 2011, 2012) / pooled(rsy, 2017, 2019) if n >= 3 else None
+        if peak is None and norm is None:
+            continue
+        lab = ("T14" if t == "T14" else t.replace("Ranks ", "")) + " " + rc.lower() + f" ({max(len(rp), n)})"
+        bars.append((lab, peak, norm, "C0" if t == "T14" else {"National": "C2", "Mixed": "gray", "Regional": "C1"}[rc]))
+K["bars"] = [(b[0], round(b[1] or 0), round(b[2] or 0)) for b in bars]
+
+fig, ax = plt.subplots(figsize=(7, 4.4))
+h = 0.38
+for i, (lab, pk, no, col) in enumerate(bars):
+    y = len(bars) - 1 - i
+    if pk is not None:
+        ax.barh(y + h / 2, pk, h, color=col)
+        ax.text(pk + 1, y + h / 2, f"{pk:.0f}%", va="center", fontsize=8)
+    if no is not None:
+        ax.barh(y - h / 2, no, h, color=col, alpha=0.35)
+        ax.text(no + 1, y - h / 2, f"{no:.0f}%", va="center", fontsize=8, color="dimgray")
+ax.set_yticks(range(len(bars)))
+ax.set_yticklabels([b[0] for b in bars][::-1], fontsize=9)
+ax.set_xlim(0, 115)
+ax.set_xlabel("2011-12 BigLaw share as % of the earlier/later share")
+ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color="gray"),
+                   plt.Rectangle((0, 0), 1, 1, color="gray", alpha=0.35)],
+          labels=["vs 2007-08 peak (est.)", "vs 2017-19 normal"], fontsize=8, loc="lower right")
+ax.set_title("How much BigLaw placement each group kept at the trough")
+save(fig, "biglaw-kept.png")
+
+# ---- 4. where everyone else went ---------------------------------------------
+cats = [("firm_501", "BigLaw (501+)", "C0"), ("other_firms", "other law firms", "C1"),
+        ("clerkship", "clerkships", "C2"), ("gov_pi", "government & public interest", "C4"),
+        ("business_other", "business & other", "C5"), ("unemp_seek", "unemployed, seeking", "C3"),
+        ("not_seeking_other", "not seeking / other", "lightgray")]
+W = {"2005": (2005, 2005), "2011-12": (2011, 2012), "2017-19": (2017, 2019)}
+bands = ["T14", "Ranks 15-30", "Ranks 31-50", "Ranks 51-100"]
+labels, stacks = [], []
+for b in bands:
+    for w, (lo, hi) in W.items():
+        rs = [r for r in bo if r["band"] == b and lo <= int(r["class_year"]) <= hi]
+        g = sum(f(r["total_grads"]) or 0 for r in rs)
+        labels.append(f"{b.replace('Ranks ', '')}  {w}")
+        stacks.append([100 * sum(f(r[c]) or 0 for r in rs) / g for c, _, _ in cats])
+K["mix"] = {l: [round(v, 1) for v in s] for l, s in zip(labels, stacks)}
+fig, ax = plt.subplots(figsize=(7, 5))
+ypos = []
+for i in range(len(labels)):
+    ypos.append(-(i + (i // 3) * 0.6))
+for y, s in zip(ypos, stacks):
+    x0 = 0
+    for (c, lab, col), v in zip(cats, s):
+        ax.barh(y, v, 0.8, left=x0, color=col, edgecolor="white", lw=0.5)
+        if v > 6:
+            ax.text(x0 + v / 2, y, f"{v:.0f}", ha="center", va="center", fontsize=7,
+                    color="black" if col == "lightgray" else "white")
+        x0 += v
+ax.set_yticks(ypos)
+ax.set_yticklabels(labels, fontsize=8)
+ax.set_xlim(0, 100)
+ax.set_xlabel("% of all graduates")
+ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=c) for _, _, c in cats],
+          labels=[l for _, l, _ in cats], fontsize=7, ncol=4, loc="upper center",
+          bbox_to_anchor=(0.5, -0.12), frameon=False)
+ax.set_title("First outcome of every graduate, by rank band")
+save(fig, "biglaw-outcomes.png")
+
+# ---- 5. drawdown map ---------------------------------------------------------
+M = json.load(open(IN + "map-albers.json"))
+fig, ax = plt.subplots(figsize=(7, 4.6))
+for poly in M["states"]:
+    for ring in poly:
+        ax.add_patch(Polygon(ring, closed=True, facecolor="#f4f4f4", edgecolor="#cccccc", lw=0.5))
+mk = {"Regional": "o", "National": "D", "Mixed": "s"}
+
+
+def dcol(d):
+    if d is None:
+        return "lightgray"
+    return "C3" if d <= -60 else "C1" if d <= -30 else "darkgray" if d < 0 else "C2"
+
+
+for r in sorted(ss, key=lambda r: -(f(r["jobs_yr_2017_19"]) or 0)):
+    p = M["pts"].get(r["school"])
+    if not p:
+        continue
+    d = f(r["drop_peak_to_trough"])
+    if r["small_n"] == "True":
+        ax.scatter(*p, marker=mk[r["reach"]], s=26, facecolor="none", edgecolor="gray", lw=0.8, zorder=3)
+    else:
+        ax.scatter(*p, marker=mk[r["reach"]], s=34, color=dcol(d), edgecolor="white", lw=0.5, zorder=4)
+ax.set_xlim(0, 975)
+ax.set_ylim(610, 0)
+ax.set_aspect("equal")
+ax.axis("off")
+h1 = [Line2D([], [], ls="", marker="o", color=c, label=l) for c, l in
+      [("C3", "fell >60%"), ("C1", "fell 30-60%"), ("darkgray", "fell <30%"), ("C2", "rose")]]
+h2 = [Line2D([], [], ls="", marker=m, color="dimgray", label=l.lower()) for l, m in mk.items()]
+h3 = [Line2D([], [], ls="", marker="o", markerfacecolor="none", color="gray", label="<5 jobs/yr")]
+ax.legend(handles=h1 + h2 + h3, fontsize=7, ncol=4, loc="lower center",
+          bbox_to_anchor=(0.5, -0.1), frameon=False)
+ax.set_title("Change in BigLaw share, est. 2007-08 peak to 2011-12 trough")
+save(fig, "biglaw-map.png")
+
+K["group_est"] = {k: [round(v[0], 2), round(v[1], 2), [round(x, 2) for x in v[2]]] for k, v in group_est.items()}
+print(json.dumps(K, indent=1))
