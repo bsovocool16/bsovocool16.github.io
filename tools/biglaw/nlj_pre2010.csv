@@ -1,0 +1,161 @@
+class_year,short,nlj250_hires,total_grads,pct_nlj250,source
+2005,Penn,,,56.6,NLJ 2008-04-14 employment_trends.pdf (ABA-LSAC outcomes; bar width)
+2005,NYU,,,55.7,same
+2005,Duke,,,55.3,same
+2005,Chicago,,,54.9,same
+2005,Columbia,,,54.4,same
+2005,Cornell,,,52.9,same
+2005,Virginia,,,51.5,same
+2005,Harvard,,,51.1,same
+2005,Stanford,,,47.6,same
+2005,Northwestern,,,46.3,same
+2005,Michigan,,,45.8,same
+2005,UC Berkeley,,,41.4,same
+2005,Vanderbilt,,,41.2,same
+2005,Georgetown,,,41.2,same
+2005,Yale,,,32.8,same
+2005,Fordham,,,30.8,same
+2005,Boston College,,,30.7,same
+2005,Notre Dame,,,28.0,same
+2005,Texas,,,27.4,same
+2005,Boston University,,,27.5,same
+2005,UCLA,,,26.9,same
+2005,WashU,,,26.4,same
+2005,Illinois,,,25.8,same
+2005,George Washington,,,24.3,same
+2005,William & Mary,,,21.9,same
+2005,Emory,,,21.8,same
+2005,USC,,,19.4,same
+2005,UNC,,,18.9,same
+2005,SMU,,,18.2,same
+2005,Ohio State,,,18.1,same
+2005,Washington & Lee,,,17.4,same
+2005,Georgia,,,16.8,same
+2005,Wisconsin,,,16.7,same
+2005,Iowa,,,16.3,same
+2005,UC Davis,,,15.9,same
+2005,UC Hastings,,,15.6,same
+2005,Houston,,,15.1,same
+2005,Indiana,,,15.1,same
+2005,Villanova,,,14.5,same
+2005,Rutgers,,,14.3,same (Rutgers-Newark)
+2005,Washington,,,14.3,same
+2005,Cincinnati,,,14.2,same
+2005,Minnesota,,,13.8,same
+2005,BYU,,,13.5,same
+2005,Case Western,,,13.5,same
+2005,Tulane,,,12.5,same
+2005,Temple,,,12.1,same
+2005,George Mason,,,11.7,same
+2005,Tennessee,,,11.6,same
+2005,Cardozo,,,11.4,same
+2005,Pittsburgh,,,11.3,same
+2005,Colorado,,,11.0,same
+2005,Arizona,,,10.5,same
+2005,St. John's,,,10.1,same
+2005,Missouri,,,9.9,same
+2005,Brooklyn,,,9.7,same
+2005,Florida,,,9.6,same
+2005,American,,,9.5,same
+2005,Connecticut,,,9.3,same
+2005,Miami,,,9.2,same
+2005,Loyola (Chicago),,,9.2,same
+2005,Alabama,,,9.1,same
+2005,Richmond,,,9.0,same
+2005,Seton Hall,,,9.0,same
+2005,IU McKinney (IUPUI),,,8.5,same
+2005,Kansas,,,8.2,same
+2005,Maryland,,,8.1,same
+2005,Baylor,,,7.9,same
+2005,Wake Forest,,,7.9,same
+2005,Georgia State,,,7.9,same
+2005,West Virginia,,,7.3,same
+2005,Northeastern,,,7.3,same
+2005,Arizona State,,,7.2,same
+2005,Santa Clara,,,7.2,same
+2005,Penn State,,,7.1,same
+2005,Catholic,,,6.8,same
+2005,Kentucky,,,6.5,same
+2005,San Francisco,,,6.2,same
+2005,Syracuse,,,5.8,same
+2005,Loyola (LA),,,5.7,same
+2005,LSU,,,5.4,same
+2005,San Diego,,,5.2,same
+2005,Utah,,,5.1,same
+2005,Chicago-Kent,,,5.1,same
+2005,Hofstra,,,4.9,same
+2005,William Mitchell,,,4.9,same
+2005,Pepperdine,,,3.3,NLJ composite.pdf regions chart
+2005,Florida State,,,4.5,same
+2005,Lewis & Clark,,,2.2,same
+2005,New Mexico,,,2.1,same
+2005,Hawaii,,,1.0,same
+2005,Oklahoma,,,4.0,same
+2005,UNLV,,,3.0,same
+2005,Denver,,,4.5,same
+2005,Oregon,,,1.8,same
+2005,Seattle,,,2.0,same
+2005,Arkansas,,,3.0,same
+2005,Chapman,,,0.7,same
+2005,DePaul,,,3.2,same
+2005,Pacific (McGeorge),,,1.1,same
+2006,Columbia,313,450,69.6,NLJ Jan 2007 Go-To table
+2006,Penn,187,274,68.2,same
+2006,Chicago,125,192,65.1,same
+2006,Harvard,338,571,59.2,same
+2006,Duke,125,220,56.8,same
+2006,NYU,263,465,56.6,same
+2006,Cornell,108,193,56.0,same
+2006,Stanford,96,175,54.9,same
+2006,Michigan,234,431,54.3,same
+2006,Virginia,203,375,54.1,same
+2006,Northwestern,143,265,54.0,same
+2006,Georgetown,332,626,53.0,same
+2006,UC Berkeley,147,300,49.0,same
+2006,Vanderbilt,97,202,48.0,same
+2006,Yale,95,203,46.8,same
+2006,Boston College,111,284,39.1,same
+2006,George Washington,187,482,38.8,same
+2006,Fordham,185,477,38.8,same
+2006,Texas,194,502,38.6,same
+2006,USC,78,215,36.3,same
+2007,Columbia,299,400,74.8,NLJ Apr 2008 Go-To chart
+2007,Northwestern,172,234,73.5,same
+2007,Chicago,144,197,73.1,same
+2007,NYU,359,493,72.8,same
+2007,Penn,169,245,69.0,same
+2007,Cornell,117,188,62.2,same
+2007,Harvard,352,576,61.1,same
+2007,Duke,134,226,59.3,same
+2007,Virginia,209,360,58.1,same
+2007,Michigan,206,365,56.4,same
+2007,UC Berkeley,166,309,53.7,same
+2007,Stanford,90,175,51.4,same
+2007,Georgetown,315,650,48.5,same
+2007,USC,85,195,43.6,same
+2007,Vanderbilt,89,221,40.3,same
+2007,George Washington,199,502,39.6,same
+2007,UCLA,125,320,39.1,same
+2007,Boston University,113,291,38.8,same
+2007,Texas,162,420,38.6,same
+2007,Yale,72,187,38.5,same
+2008,Columbia,279,396,70.5,NLJ Feb 2009 Go-To chart
+2008,Chicago,140,204,68.6,same
+2008,Penn,174,257,67.7,same
+2008,NYU,317,485,65.4,same
+2008,Northwestern,154,245,62.9,same
+2008,UC Berkeley,179,286,62.6,same
+2008,Cornell,119,192,62.0,same
+2008,Duke,128,207,61.8,same
+2008,Harvard,338,588,57.5,same
+2008,Virginia,230,402,57.2,same
+2008,Stanford,99,176,56.3,same
+2008,Michigan,213,387,55.0,same
+2008,Georgetown,323,659,49.0,same
+2008,USC,100,210,47.6,same
+2008,Boston College,124,271,45.8,same
+2008,Vanderbilt,99,222,44.6,same
+2008,Fordham,205,469,43.7,same
+2008,George Washington,218,501,43.5,same
+2008,UCLA,143,337,42.4,same
+2008,Boston University,114,277,41.2,same
