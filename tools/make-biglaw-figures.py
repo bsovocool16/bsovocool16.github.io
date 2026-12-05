@@ -248,3 +248,105 @@ save(fig, "biglaw-map.png")
 
 K["group_est"] = {k: [round(v[0], 2), round(v[1], 2), [round(x, 2) for x in v[2]]] for k, v in group_est.items()}
 print(json.dumps(K, indent=1))
+
+# =============================================================================
+# Part 2: admissions. Inputs: tools/biglaw/adm_*.csv and lsat_tranche_waterfall.csv,
+# built from ABA 509 compilation files (fall 2011-2025) and archived ABA-LSAC
+# Official Guide pages (fall 2004-2010; only fall 2006 covers every school).
+# LSAT is expressed as a percentile of that year's national pool of entering
+# students, so test changes (retake rules, LSAT-Flex, logic games) wash out.
+# =============================================================================
+ix = rows("adm_pre2011_index.csv")
+gp = rows("adm_group_pct.csv")
+tw = rows("lsat_tranche_waterfall.csv")
+race = rows("adm_race.csv")
+BANDCOL = {"T14": "C0", "15-50": "C2", "51-100": "C1", "Unranked": "gray"}
+
+# ---- 6. two clocks: BigLaw jobs vs entering classes ---------------------------
+fig, ax = plt.subplots(figsize=(7, 4.6))
+ax.axvline(2008.7, color="gray", lw=0.8, ls=":")
+ax.text(2008.8, 132, "Lehman", fontsize=8, color="gray")
+ax.axvspan(2011.5, 2015.5, color="gray", alpha=0.10)
+for band, col in BANDCOL.items():
+    pts = sorted((int(r["year"]), f(r["matric_idx"]), int(r["n_schools"])) for r in ix if r["band"] == band)
+    xs_ = [p[0] for p in pts]; ys_ = [p[1] for p in pts]
+    pre = [p for p in pts if p[0] <= 2011]
+    ax.plot([p[0] for p in pre], [p[1] for p in pre], color=col, lw=1, ls=":")
+    post = [p for p in pts if p[0] >= 2011]
+    ax.plot([p[0] for p in post], [p[1] for p in post], color=col, lw=2, label=f"entering class, {band.lower() if band == 'Unranked' else band}")
+    ax.scatter([p[0] for p in pre if p[0] not in (2006, 2011)], [p[1] for p in pre if p[0] not in (2006, 2011)], facecolor="white", edgecolor=col, s=16, zorder=3)
+j06 = f(nat[2006]["jobs_501plus"])
+jy = [y for y in sorted(nat) if y >= 2004]
+ax.plot(jy, [100 * f(nat[y]["jobs_501plus"]) / j06 for y in jy], color="black", lw=1.5, ls="--", label="BigLaw jobs (by graduating class)")
+ax.axhline(100, color="lightgray", lw=0.8)
+ax.set_xlim(2003.5, 2025.5)
+ax.set_xticks(range(2004, 2026, 3))
+ax.set_ylabel("index, 2006 = 100")
+ax.legend(fontsize=7.5, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=3)
+ax.set_title("BigLaw hiring broke with the class of 2010; enrollment held until 2012")
+save(fig, "biglaw-adm-clocks.png")
+
+# ---- 7. the tranche waterfall -------------------------------------------------
+TORD = ["Top 2%", "2-5%", "5-10%", "10-25%", "25-50%", "Bottom 50%"]
+GORD = [("Top 6", "C0"), ("7-14", "#6baed6"), ("15-30", "C2"), ("31-50", "#98df8a"), ("51-100", "C1"), ("Unranked", "lightgray")]
+fig, axes = plt.subplots(1, 3, figsize=(9, 3.4), sharey=True)
+for ax, yr in zip(axes, [2006, 2015, 2025]):
+    for i, t in enumerate(TORD):
+        x0 = 0
+        for g_, col in GORD:
+            v = sum(f(r["pct_of_tranche"]) for r in tw if r["year"] == str(yr) and r["tranche"] == t and r["group"] == g_)
+            ax.barh(i, v, 0.8, left=x0, color=col, edgecolor="white", lw=0.5)
+            if v >= 12:
+                ax.text(x0 + v / 2, i, f"{v:.0f}", ha="center", va="center", fontsize=7,
+                        color="black" if col in ("lightgray", "#98df8a", "#6baed6") else "white")
+            x0 += v
+    ax.set_title(f"fall {yr}", fontsize=10)
+    ax.set_xlim(0, 100); ax.set_xticks([0, 50, 100])
+axes[0].set_yticks(range(len(TORD))); axes[0].set_yticklabels(TORD); axes[0].invert_yaxis()
+axes[0].set_ylabel("entering students, by LSAT rank")
+axes[1].set_xlabel("% of the tranche enrolling at each group of schools (U.S. News 2011 rank)")
+fig.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=c) for _, c in GORD], labels=[g_ for g_, _ in GORD],
+           fontsize=8, ncol=6, loc="lower center", frameon=False, bbox_to_anchor=(0.5, -0.02))
+fig.suptitle("Where each LSAT tranche enrolled", fontsize=11)
+fig.tight_layout(rect=(0, 0.06, 1, 1))
+fig.savefig(OUT + "biglaw-adm-tranches.png", dpi=150); plt.close(fig)
+
+# ---- 8. each group's median, as a percentile of the national entering class ----
+fig, ax = plt.subplots(figsize=(7, 3.8))
+for g_, col in GORD:
+    pts = sorted((int(r["year"]), f(r["median_pct_wavg"])) for r in gp if r["group"] == g_)
+    pts = [p for p in pts if p[0] >= 2011] ; p06 = [f(r["median_pct_wavg"]) for r in gp if r["group"] == g_ and r["year"] == "2006"][0]
+    ax.plot([p[0] for p in pts], [p[1] for p in pts], color="darkgray" if col == "lightgray" else col, lw=2, label=g_)
+    ax.plot([2006, 2011], [p06, pts[0][1]], color="darkgray" if col == "lightgray" else col, lw=1, ls=":")
+    ax.scatter([2006], [p06], facecolor="white", edgecolor="darkgray" if col == "lightgray" else col, s=18, zorder=3)
+ax.axvspan(2011.5, 2015.5, color="gray", alpha=0.10)
+ax.set_ylim(0, 100); ax.set_xticks([2006, 2011, 2013, 2015, 2017, 2019, 2021, 2023, 2025])
+ax.set_ylabel("median student's percentile\namong all entering students")
+ax.legend(fontsize=8, frameon=False, ncol=3, loc="lower right")
+ax.set_title("The pecking order barely moved")
+save(fig, "biglaw-adm-pecking.png")
+
+# ---- 9. SFFA: change in 1L counts, 2022-23 vs 2024-25 -------------------------
+def rsum(band, col, yrs):
+    return sum(f(r[col]) for r in race if r["band"] == band and int(r["year"]) in yrs)
+fig, ax = plt.subplots(figsize=(7, 3.4))
+bands = ["T14", "15-50", "51-100", "Unranked"]
+for k, (col, lab, c) in enumerate([("black", "Black", "C0"), ("hisp", "Hispanic", "C1"), ("total1L", "all 1Ls", "lightgray")]):
+    vals = [100 * (rsum(b, col, (2024, 2025)) / rsum(b, col, (2022, 2023)) - 1) for b in bands]
+    xs_ = [i + (k - 1) * 0.27 for i in range(len(bands))]
+    ax.bar(xs_, vals, 0.27, color=c, label=lab)
+    for x_, v in zip(xs_, vals):
+        ax.text(x_, v + (0.6 if v >= 0 else -0.6), f"{v:+.0f}", ha="center", va="bottom" if v >= 0 else "top", fontsize=7)
+ax.axhline(0, color="black", lw=0.8)
+ax.set_xticks(range(len(bands))); ax.set_xticklabels(["T14", "ranks 15-50", "ranks 51-100", "unranked"])
+ax.set_ylabel("% change in first-years")
+ax.legend(fontsize=8, frameon=False, ncol=3, loc="upper left")
+ax.set_ylim(-20, 20)
+ax.set_title("After SFFA: fewer Black students at the most selective schools")
+save(fig, "biglaw-adm-sffa.png")
+
+g = {(r["year"], r["group"]): r for r in gp}
+print(json.dumps({
+    "median_pct_51_100": [round(f(g[(y, "51-100")]["median_pct_wavg"]), 1) for y in ("2006", "2011", "2015", "2025")],
+    "between_share_pct_scale": {y: round(f(g[(y, "Top 6")]["between_share_pct_scale"]), 3) for y in ("2006", "2011", "2015", "2019", "2024", "2025")},
+}, indent=1))
