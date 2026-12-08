@@ -1,6 +1,7 @@
 {
  "title": "Four results from pointing recent math at law",
  "date": "2026-12-08",
+ "url": "https://bsovocool16.github.io/notes/recent-math-meets-law.html",
  "claims": [
   {
    "id": 1,
@@ -25,12 +26,12 @@
   {
    "id": 3,
    "section": "Margin compliance in zero knowledge",
-   "statement": "The proof binds the arithmetic, not the data. Soundness against a fictional book needs counterparty-signed (CDM) trade hashes and custodian-signed collateral hashes. That signing step isn't built.",
+   "statement": "Signed-book version: both counterparties sign every trade confirmation and a whole-book valuation statement for the as-of date, and the custodian signs the collateral statement. All 35 EdDSA signatures are checked inside the proof (326k constraints, about 15 s to prove, 10 ms to verify, 805-byte proof). Starting from an honest failing book, every tamper that would flip it to PASS fails to prove: a dropped trade, a re-marked valuation, inflated cash, yesterday's statement, an altered notional, a forged counterparty signature.",
    "checks": [
-    "paper"
+    "test"
    ],
    "lean_theorems": [],
-   "evidence": "[paper]"
+   "evidence": "[test] zk-margin/signed/"
   },
   {
    "id": 4,
@@ -55,12 +56,12 @@
   {
    "id": 6,
    "section": "Margin compliance in zero knowledge",
-   "statement": "Scope: 16 trades, 8 collateral items, table method only (not SIMM), and a demo trusted setup.",
+   "statement": "Per-trade signatures alone don't stop a dealer leaving a trade out. What does is the co-signed whole-book statement, in effect a signed 23.502 portfolio reconciliation. Remaining limits: signatures attest to data, not substance, so a co-signed $1 trade still proves (claim 5). A self-signed book under a fake counterparty key also proves, so verifiers need a key-to-LEI registry. Scope is 16 trades, 8 collateral items, and the table method only (not SIMM). Setup is phase 1 from the public PSE powers of tau plus a single demo phase-2 contribution.",
    "checks": [
     "test"
    ],
    "lean_theorems": [],
-   "evidence": "[test]"
+   "evidence": "[test] zk-margin/signed/scenarios/results.json"
   },
   {
    "id": 7,

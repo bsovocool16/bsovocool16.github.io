@@ -24,3 +24,9 @@ Files
 Reproduce: npm install circom2 snarkjs circomlib circomlibjs; then
 npx circom2 margin.circom --r1cs --wasm -o build; snarkjs setup (see setup/log.txt);
 python3 reference.py 2000 1 cases.json && node difftest.js cases.json; python3 scenarios.py && node prove.js
+
+Signed books
+- signed/: extends this circuit so the book must carry signatures. Both counterparties
+  sign each trade confirmation and a valuation statement covering the whole netting
+  set; a custodian signs the collateral statement. Altered, dropped, re-marked, stale
+  or self-signed books are rejected. See signed/README.md. Existing files unchanged.

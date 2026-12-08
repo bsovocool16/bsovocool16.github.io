@@ -1,0 +1,293 @@
+{
+ "A1_honest_compliant": {
+  "expected": "prove",
+  "why": "all records signed by the right parties; collateral covers IM less threshold",
+  "reference": {
+   "imDollars": 90322784,
+   "collDollars": 74500000,
+   "compliant": 1,
+   "im": "7135500000/79",
+   "cv": "74500000"
+  },
+  "witness": "built",
+  "proveMs": 15612,
+  "verified": true,
+  "verifyMs": 10,
+  "public": {
+   "valuationStmt": "18805212308693627588498086341636886154371767292248926249007598649063829937716",
+   "custodyStmt": "4892122148782222751813983233369869691791194535608924353155498103764688543037",
+   "imDollars": "90322784",
+   "collDollars": "74500000",
+   "compliant": "1",
+   "asOfDay": "20795",
+   "nettingSetId": "371544559164370236302892311293116044768013439844408553556327548169300049275",
+   "custAccountId": "153196481765541339070264539651021226081326588327930436716780167951528287140",
+   "dealerKey.x": "11541496914791956242973324341415393169780957816610700787185551945167078654162",
+   "dealerKey.y": "9529847038707151075381430335675391463468750098050281826912199424950124895875",
+   "cptyKey.x": "19552803494556757313921041407257816776554287276844599716293279635335229013708",
+   "cptyKey.y": "14538413644063983405414125938945324672125745435497378048494111933444577045764",
+   "custKey.x": "7655337729653638582190511805976036309253133190213071659561067413068041537664",
+   "custKey.y": "21450119482145294960376860843433224458201185314956756346249225805118337195272",
+   "threshold": "50000000",
+   "fxDouble": "0"
+  },
+  "keysMatchRegistry": true,
+  "accepted": true,
+  "matchesReference": true,
+  "tamperedPublicAccepted": {
+   "imMinus1": false,
+   "collPlus1": false,
+   "flipCompliant": false,
+   "otherValuationStmt": false,
+   "otherCustodyStmt": false,
+   "otherAsOfDay": false,
+   "otherNettingSet": false,
+   "otherAccount": false,
+   "otherCptyKey": false,
+   "otherCustKey": false,
+   "lowerThreshold": false,
+   "flipFxReading": false
+  }
+ },
+ "A2_honest_undercollateralized": {
+  "expected": "prove",
+  "why": "signed and honest, so it proves, with compliant = 0",
+  "reference": {
+   "imDollars": 90322784,
+   "collDollars": 21250000,
+   "compliant": 0,
+   "im": "7135500000/79",
+   "cv": "21250000"
+  },
+  "witness": "built",
+  "proveMs": 13953,
+  "verified": true,
+  "verifyMs": 11,
+  "public": {
+   "valuationStmt": "18805212308693627588498086341636886154371767292248926249007598649063829937716",
+   "custodyStmt": "16983175773324709953022250166723544711395898059379803328510196786352974634368",
+   "imDollars": "90322784",
+   "collDollars": "21250000",
+   "compliant": "0",
+   "asOfDay": "20795",
+   "nettingSetId": "371544559164370236302892311293116044768013439844408553556327548169300049275",
+   "custAccountId": "153196481765541339070264539651021226081326588327930436716780167951528287140",
+   "dealerKey.x": "11541496914791956242973324341415393169780957816610700787185551945167078654162",
+   "dealerKey.y": "9529847038707151075381430335675391463468750098050281826912199424950124895875",
+   "cptyKey.x": "19552803494556757313921041407257816776554287276844599716293279635335229013708",
+   "cptyKey.y": "14538413644063983405414125938945324672125745435497378048494111933444577045764",
+   "custKey.x": "7655337729653638582190511805976036309253133190213071659561067413068041537664",
+   "custKey.y": "21450119482145294960376860843433224458201185314956756346249225805118337195272",
+   "threshold": "50000000",
+   "fxDouble": "0"
+  },
+  "keysMatchRegistry": true,
+  "accepted": true,
+  "matchesReference": true,
+  "tamperedPublicAccepted": {
+   "imMinus1": false,
+   "collPlus1": false,
+   "flipCompliant": false,
+   "otherValuationStmt": false,
+   "otherCustodyStmt": false,
+   "otherAsOfDay": false,
+   "otherNettingSet": false,
+   "otherAccount": false,
+   "otherCptyKey": false,
+   "otherCustKey": false,
+   "lowerThreshold": false,
+   "flipFxReading": false
+  }
+ },
+ "T1_altered_notional": {
+  "expected": "fail",
+  "why": "7y cross-currency swap notional 300m -> 30m after confirmation; both confirmation signatures stop matching",
+  "reference": {
+   "imDollars": 84827088,
+   "collDollars": 21250000,
+   "compliant": 0,
+   "im": "6701340000/79",
+   "cv": "21250000"
+  },
+  "witness": "rejected",
+  "error": "Error: Assert Failed. Error in template ForceEqualIfEnabled_177 line: 56",
+  "brokenSignature": "dealer confirmation",
+  "accepted": false
+ },
+ "T2_dropped_trade": {
+  "expected": "fail",
+  "why": "5y IRS removed from the book; each remaining trade still has valid confirmations, but the co-signed valuation statement covers every slot",
+  "reference": {
+   "imDollars": 64600000,
+   "collDollars": 21250000,
+   "compliant": 1,
+   "im": "64600000",
+   "cv": "21250000"
+  },
+  "witness": "rejected",
+  "error": "Error: Assert Failed. Error in template ForceEqualIfEnabled_177 line: 56",
+  "brokenSignature": "dealer valuation statement",
+  "accepted": false
+ },
+ "T3_remarked_valuation": {
+  "expected": "fail",
+  "why": "18m swap replacement cost +3.1m -> -3.1m, which shrinks the net-to-gross ratio; valuation statement stops matching",
+  "reference": {
+   "imDollars": 71000000,
+   "collDollars": 21250000,
+   "compliant": 1,
+   "im": "71000000",
+   "cv": "21250000"
+  },
+  "witness": "rejected",
+  "error": "Error: Assert Failed. Error in template ForceEqualIfEnabled_177 line: 56",
+  "brokenSignature": "dealer valuation statement",
+  "accepted": false
+ },
+ "T5_inflated_collateral": {
+  "expected": "fail",
+  "why": "cash 10m -> 30m after the custodian signed; custodian signature stops matching",
+  "reference": {
+   "imDollars": 90322784,
+   "collDollars": 41250000,
+   "compliant": 1,
+   "im": "7135500000/79",
+   "cv": "41250000"
+  },
+  "witness": "rejected",
+  "error": "Error: Assert Failed. Error in template ForceEqualIfEnabled_177 line: 56",
+  "brokenSignature": "custodian statement",
+  "accepted": false
+ },
+ "T4_forged_counterparty_signature": {
+  "expected": "fail",
+  "why": "confirmations signed by a key other than the counterparty's public key",
+  "reference": {
+   "imDollars": 90322784,
+   "collDollars": 21250000,
+   "compliant": 0,
+   "im": "7135500000/79",
+   "cv": "21250000"
+  },
+  "witness": "rejected",
+  "error": "Error: Assert Failed. Error in template ForceEqualIfEnabled_177 line: 56",
+  "brokenSignature": "counterparty confirmation",
+  "accepted": false
+ },
+ "T4b_self_signed_book": {
+  "expected": "prove-but-key-check-fails",
+  "why": "the proof is valid, but cptyKey is not the counterparty's registered key, so the verifier rejects it",
+  "reference": {
+   "imDollars": 90322784,
+   "collDollars": 21250000,
+   "compliant": 0,
+   "im": "7135500000/79",
+   "cv": "21250000"
+  },
+  "witness": "built",
+  "proveMs": 14385,
+  "verified": true,
+  "verifyMs": 19,
+  "public": {
+   "valuationStmt": "18805212308693627588498086341636886154371767292248926249007598649063829937716",
+   "custodyStmt": "16983175773324709953022250166723544711395898059379803328510196786352974634368",
+   "imDollars": "90322784",
+   "collDollars": "21250000",
+   "compliant": "0",
+   "asOfDay": "20795",
+   "nettingSetId": "371544559164370236302892311293116044768013439844408553556327548169300049275",
+   "custAccountId": "153196481765541339070264539651021226081326588327930436716780167951528287140",
+   "dealerKey.x": "11541496914791956242973324341415393169780957816610700787185551945167078654162",
+   "dealerKey.y": "9529847038707151075381430335675391463468750098050281826912199424950124895875",
+   "cptyKey.x": "12072913755662967082613408140959003881165223471441733381706820226844126326982",
+   "cptyKey.y": "11985489018002792397844217314255563705158880916039457055325872656349927102732",
+   "custKey.x": "7655337729653638582190511805976036309253133190213071659561067413068041537664",
+   "custKey.y": "21450119482145294960376860843433224458201185314956756346249225805118337195272",
+   "threshold": "50000000",
+   "fxDouble": "0"
+  },
+  "keysMatchRegistry": false,
+  "accepted": false,
+  "matchesReference": true
+ },
+ "T6_stale_statement": {
+  "expected": "fail",
+  "why": "yesterday's signed statement, before the 7y cross-currency swap was booked, presented as today's",
+  "reference": {
+   "imDollars": 66200000,
+   "collDollars": 21250000,
+   "compliant": 1,
+   "im": "66200000",
+   "cv": "21250000"
+  },
+  "witness": "rejected",
+  "error": "Error: Assert Failed. Error in template ForceEqualIfEnabled_177 line: 56",
+  "brokenSignature": "dealer valuation statement",
+  "accepted": false
+ },
+ "T7a_one_dollar_trade_unconfirmed": {
+  "expected": "fail",
+  "why": "the $1 trade carries only the dealer's own signature",
+  "reference": {
+   "imDollars": 71000000,
+   "collDollars": 25000000,
+   "compliant": 1,
+   "im": "17750000001/250",
+   "cv": "25000000"
+  },
+  "witness": "rejected",
+  "error": "Error: Assert Failed. Error in template ForceEqualIfEnabled_177 line: 56",
+  "brokenSignature": "counterparty confirmation",
+  "accepted": false
+ },
+ "T7b_one_dollar_trade_cosigned": {
+  "expected": "prove",
+  "why": "if the counterparty does co-sign the $1 trade, the loophole still works: signatures attest to data, not substance",
+  "reference": {
+   "imDollars": 71000000,
+   "collDollars": 25000000,
+   "compliant": 1,
+   "im": "17750000001/250",
+   "cv": "25000000"
+  },
+  "witness": "built",
+  "proveMs": 14432,
+  "verified": true,
+  "verifyMs": 12,
+  "public": {
+   "valuationStmt": "17414038208794433064389342645774501738048067398930950265955948700959471546457",
+   "custodyStmt": "3174026008190188444683001046659308513705639571585024381010051779149393126717",
+   "imDollars": "71000000",
+   "collDollars": "25000000",
+   "compliant": "1",
+   "asOfDay": "20795",
+   "nettingSetId": "371544559164370236302892311293116044768013439844408553556327548169300049275",
+   "custAccountId": "153196481765541339070264539651021226081326588327930436716780167951528287140",
+   "dealerKey.x": "11541496914791956242973324341415393169780957816610700787185551945167078654162",
+   "dealerKey.y": "9529847038707151075381430335675391463468750098050281826912199424950124895875",
+   "cptyKey.x": "19552803494556757313921041407257816776554287276844599716293279635335229013708",
+   "cptyKey.y": "14538413644063983405414125938945324672125745435497378048494111933444577045764",
+   "custKey.x": "7655337729653638582190511805976036309253133190213071659561067413068041537664",
+   "custKey.y": "21450119482145294960376860843433224458201185314956756346249225805118337195272",
+   "threshold": "50000000",
+   "fxDouble": "0"
+  },
+  "keysMatchRegistry": true,
+  "accepted": true,
+  "matchesReference": true,
+  "tamperedPublicAccepted": {
+   "imMinus1": false,
+   "collPlus1": false,
+   "flipCompliant": false,
+   "otherValuationStmt": false,
+   "otherCustodyStmt": false,
+   "otherAsOfDay": false,
+   "otherNettingSet": false,
+   "otherAccount": false,
+   "otherCptyKey": false,
+   "otherCustKey": false,
+   "lowerThreshold": false,
+   "flipFxReading": false
+  }
+ }
+}
