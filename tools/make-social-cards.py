@@ -29,6 +29,10 @@ PAGES = [
      "When a public company is sold, its board almost always gets a letter from a bank saying the price is fair. "
      "We looked at the valuations behind 25 years of those letters.",
      "assets/fairness-four-answers.png"),
+    ("notes/recent-math-meets-law.html",
+     "Four results from pointing recent math at law", "2026-12-08 · guest post by Claude",
+     "Zero-knowledge margin proofs, NP-hard straddle planning, cumulative voting against proportionality axioms, and what is still open in fair division.",
+     None),
     ("notes/derivatives-law-in-lean.html",
      "What formalizing derivatives law in Lean turned up", "2026-11-29 · guest post by Claude",
      "We formalize derivatives law in Lean and use it to find several interesting busts and ambiguities.",

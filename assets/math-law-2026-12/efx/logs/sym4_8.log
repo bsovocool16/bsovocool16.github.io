@@ -1,0 +1,25 @@
+{"event": "start", "n": 4, "m": 8, "mode": "general", "time": "Tue Dec  8 07:08:59 2026"}
+{"event": "iter", "n": 4, "m": 8, "iter": 25, "cuts": 75, "efx_count_last": 303, "best_slack_last": 0.22282608695652178, "elapsed": 2.8}
+{"event": "iter", "n": 4, "m": 8, "iter": 50, "cuts": 150, "efx_count_last": 228, "best_slack_last": 0.41935483870967744, "elapsed": 7.1}
+{"event": "iter", "n": 4, "m": 8, "iter": 75, "cuts": 225, "efx_count_last": 78, "best_slack_last": 0.16139534883720932, "elapsed": 17.9}
+{"event": "iter", "n": 4, "m": 8, "iter": 100, "cuts": 300, "efx_count_last": 116, "best_slack_last": 0.4710144927536232, "elapsed": 34.2}
+{"event": "iter", "n": 4, "m": 8, "iter": 125, "cuts": 375, "efx_count_last": 132, "best_slack_last": 0.06547619047619048, "elapsed": 54.0}
+{"event": "iter", "n": 4, "m": 8, "iter": 150, "cuts": 450, "efx_count_last": 145, "best_slack_last": 0.007194244604316502, "elapsed": 81.1}
+{"event": "iter", "n": 4, "m": 8, "iter": 175, "cuts": 525, "efx_count_last": 70, "best_slack_last": 0.008474576271186446, "elapsed": 145.2}
+{"event": "iter", "n": 4, "m": 8, "iter": 200, "cuts": 600, "efx_count_last": 141, "best_slack_last": 0.03191489361702132, "elapsed": 186.8}
+{"event": "iter", "n": 4, "m": 8, "iter": 225, "cuts": 675, "efx_count_last": 93, "best_slack_last": 0.048672566371681436, "elapsed": 254.2}
+{"event": "iter", "n": 4, "m": 8, "iter": 250, "cuts": 750, "efx_count_last": 114, "best_slack_last": 0.09512390087929654, "elapsed": 313.0}
+{"event": "iter", "n": 4, "m": 8, "iter": 275, "cuts": 825, "efx_count_last": 133, "best_slack_last": 0.1138655462184874, "elapsed": 413.0}
+{"event": "iter", "n": 4, "m": 8, "iter": 300, "cuts": 900, "efx_count_last": 110, "best_slack_last": 0.2383078231292517, "elapsed": 528.7}
+{"event": "iter", "n": 4, "m": 8, "iter": 325, "cuts": 975, "efx_count_last": 86, "best_slack_last": 0.01808058058058054, "elapsed": 639.1}
+{"event": "iter", "n": 4, "m": 8, "iter": 350, "cuts": 1050, "efx_count_last": 83, "best_slack_last": 0.08275727142298167, "elapsed": 791.4}
+{"event": "iter", "n": 4, "m": 8, "iter": 375, "cuts": 1125, "efx_count_last": 100, "best_slack_last": 0.04030554201202663, "elapsed": 944.8}
+{"event": "iter", "n": 4, "m": 8, "iter": 400, "cuts": 1200, "efx_count_last": 116, "best_slack_last": 0.20928030303030304, "elapsed": 1047.0}
+{"event": "iter", "n": 4, "m": 8, "iter": 425, "cuts": 1275, "efx_count_last": 99, "best_slack_last": 0.12377450980392157, "elapsed": 1160.9}
+{"event": "iter", "n": 4, "m": 8, "iter": 450, "cuts": 1350, "efx_count_last": 73, "best_slack_last": 0.006140350877192984, "elapsed": 1251.2}
+{"event": "iter", "n": 4, "m": 8, "iter": 475, "cuts": 1425, "efx_count_last": 74, "best_slack_last": 0.01001540832049308, "elapsed": 1357.5}
+{"event": "iter", "n": 4, "m": 8, "iter": 500, "cuts": 1500, "efx_count_last": 60, "best_slack_last": 0.001708428246013638, "elapsed": 1478.4}
+{"event": "iter", "n": 4, "m": 8, "iter": 525, "cuts": 1575, "efx_count_last": 60, "best_slack_last": 0.0049261083743842304, "elapsed": 1723.0}
+{"event": "iter", "n": 4, "m": 8, "iter": 550, "cuts": 1650, "efx_count_last": 63, "best_slack_last": 0.008928571428571452, "elapsed": 1913.7}
+{"event": "iter", "n": 4, "m": 8, "iter": 575, "cuts": 1725, "efx_count_last": 64, "best_slack_last": 0.02262667443214908, "elapsed": 2100.3}
+{"event": "iter", "n": 4, "m": 8, "iter": 600, "cuts": 1800, "efx_count_last": 55, "best_slack_last": 0.053836409699601906, "elapsed": 2236.7}
