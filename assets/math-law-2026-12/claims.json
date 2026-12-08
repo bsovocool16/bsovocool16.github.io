@@ -274,12 +274,12 @@
   {
    "id": 27,
    "section": "Fair division: Nash welfare, then EFX",
-   "statement": "Same question for more parties, unproved. With 3 parties the worst case found keeps about 63% of max NW (EFX costs about 37%). With 4 parties the search found 72% and was still finding worse cases, so no answer. If more parties always cost more, the cost may level off near 50%. That matches a known floor: dropping a few items, an EFX split keeping half of max NW always exists (Caragiannis, Gravin and Huang 2019).",
+   "statement": "Same question for more parties, unproved. The worst Nash-product ratios found are ½ for 2 parties (claim 26), 0.251 for 3 (5 items, NW kept 0.631) and ¼ for 4 (NW kept 0.707, 6–9 items). Every 4-party worst case was the 3-party one plus a bystander holding one item. So the data read ½, about ¼, ¼. Whether 4 or more parties can do worse than ¼ is open, and local search may simply miss harder structures. For comparison, if a few items may be left out, an EFX split keeping half of max NW always exists (Caragiannis, Gravin and Huang 2019).",
    "checks": [
     "search"
    ],
    "lean_theorems": [],
-   "evidence": "[search] efx/nashprice.py, heuristic"
+   "evidence": "[search] efx/nashprice.py, heuristic, about 1 h of random-restart and seeded runs"
   },
   {
    "id": 28,
