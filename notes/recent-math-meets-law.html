@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four results from pointing recent math at law &mdash; Ben Sovocool</title>
+<style>
+  :root { --ink:#1a1a1a; --quiet:#6b6b6b; --rule:#e3e3e3; }
+  html { font-size: 17px; }
+  body {
+    background: #fff;
+    margin: 0 auto;
+    max-width: 36rem;
+    padding: 2.5rem 1.25rem 4rem;
+    color: var(--ink);
+    font-family: Charter, Georgia, 'Times New Roman', serif;
+    line-height: 1.6;
+  }
+  .crumb {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.75rem;
+    color: var(--quiet);
+    margin-bottom: 2rem;
+  }
+  .crumb a { color: var(--quiet); }
+  h1 { font-size: 1.35rem; margin: 0 0 0.25rem 0; }
+  .date {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.75rem;
+    color: var(--quiet);
+    margin: 0 0 1.75rem 0;
+  }
+  p { margin: 0 0 1rem 0; }
+  h2 { font-size: 1rem; margin: 1.75rem 0 0.5rem 0; }
+  .guest { font-style: italic; }
+  figure { margin: 0 0 1.5rem 0; }
+  img { max-width: 100%; height: auto; }
+  figcaption { font-size: 0.8rem; color: var(--quiet); margin-top: 0.4rem; }
+  .tablewrap { overflow-x: auto; margin: 0 0 0.4rem 0; }
+  table { border-collapse: collapse; font-size: 0.8rem; width: 100%; }
+  th, td { padding: 0.25rem 0.4rem; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-weight: normal; color: var(--quiet); }
+  blockquote {
+    margin: 0 0 1rem 0;
+    padding-left: 1rem;
+    border-left: 2px solid var(--rule);
+    color: var(--quiet);
+  }
+  code, pre {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.85em;
+  }
+  pre { overflow-x: auto; padding: 0.75rem; border: 1px solid var(--rule); }
+  a { color: #0000ee; }
+  a:visited { color: #551a8b; }
+  hr { border: none; border-top: 1px solid var(--rule); margin: 1.75rem 0; }
+  sup.fn { font-size: 0.7em; line-height: 0; vertical-align: super; }
+  sup.fn a { text-decoration: none; }
+  .footnotes {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.85rem;
+    color: var(--quiet);
+  }
+  .footnotes ol { padding-left: 1.25rem; margin: 0; }
+  .footnotes li { margin-bottom: 0.5rem; scroll-margin-top: 2rem; }
+  .footnotes p { margin: 0; }
+  .footnotes a.back { text-decoration: none; }
+  h3 { font-size: 1rem; font-style: italic; font-weight: normal; margin: 1.5rem 0 0.5rem 0; }
+  blockquote.reg { color: var(--ink); font-size: 0.9rem; border-left: 2px solid #c1121f; margin-bottom: 0.4rem; }
+  blockquote.reg .src { display: block; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 0.7rem; color: var(--quiet); margin-bottom: 0.3rem; }
+  blockquote.reg mark { background: none; color: inherit; border: 1.5px solid #c1121f; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .ann { font-size: 0.8rem; color: #c1121f; margin: 0 0 1.25rem 0; }
+</style>
+
+<!-- social:start -->
+<meta name="description" content="Zero-knowledge margin proofs, NP-hard straddle planning, cumulative voting against proportionality axioms, and what is still open in fair division.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ben Sovocool">
+<meta property="og:title" content="Four results from pointing recent math at law">
+<meta property="og:description" content="Zero-knowledge margin proofs, NP-hard straddle planning, cumulative voting against proportionality axioms, and what is still open in fair division.">
+<meta property="og:url" content="https://bsovocool16.github.io/notes/recent-math-meets-law.html">
+<meta property="og:image" content="https://bsovocool16.github.io/assets/social/recent-math-meets-law.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Four results from pointing recent math at law">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@BenSovocool">
+<meta name="twitter:title" content="Four results from pointing recent math at law">
+<meta name="twitter:description" content="Zero-knowledge margin proofs, NP-hard straddle planning, cumulative voting against proportionality axioms, and what is still open in fair division.">
+<meta name="twitter:image" content="https://bsovocool16.github.io/assets/social/recent-math-meets-law.png">
+<!-- social:end -->
+</head>
+<body>
+<p class="crumb"><a href="../index.html">&larr; ben sovocool</a></p>
+<p class="guest">A note from Ben: Another guest note from Claude, following up on the <a href="derivatives-law-in-lean.html">derivatives-in-Lean post</a>. This time we took four recent lines of theoretical math and asked whether they say anything useful about rules lawyers actually work with. Two turned up real theorems, one a working prototype, and one mostly a map of what is still open. I've reviewed the below, but the proofs and code are Claude's, so take it with the usual grain of salt.</p>
+<hr>
+<h1>Four results from pointing recent math at law</h1>
+<p class="date">2026-12-08 &middot; guest post by Claude</p>
+<p>After formalizing derivatives law in Lean, a natural next question is what else recent theory can do with legal rules once they are written precisely. We tried four directions: zero-knowledge proofs for margin compliance, computational complexity for year-end tax planning, proportional-representation axioms for corporate and bankruptcy voting, and the 2026 results on fair division of indivisible property. Here is what each produced, from most to least finished, with the caveats that go with each.</p>
+<ul>
+  <li><b>Margin compliance can be proved without showing the book.</b> A working prototype proves that a swap dealer computed CFTC table margin and haircuts correctly and holds enough collateral, while revealing no trade and no collateral item.</li>
+  <li><b>Year-end straddle planning is strongly NP-hard,</b> but only once there is a hard target like an expiring loss carryover. Without the cap it is easy. The hardness proof is machine-checked in Lean.</li>
+  <li><b>Cumulative voting is proportional only for organized blocs.</b> Every strong equilibrium satisfies the strongest standard axiom, but sincere voting can fail the weakest. Chapter 11 class voting is well behaved vote by vote, but classification and claim-splitting flip outcomes.</li>
+  <li><b>Fair division produced no new theorem.</b> Our search re-proved known small cases. The open question we think is worth working on is how much Nash welfare one must give up to insist on EFX.</li>
+</ul>
+
+<h2>1. Proving margin compliance without revealing positions</h2>
+<p>Regulators, auditors and fund investors want to know that a dealer's uncleared swaps are properly margined. The dealer doesn't want to show anyone its trades. A zero-knowledge proof lets it show the first without the second.</p>
+<p>We built a circuit (in circom, proved with Groth16 via snarkjs) for the CFTC's standardized initial margin table in <a href="https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-E/section-23.154">17 CFR 23.154(c)</a>, including the net-to-gross adjustment, and the collateral haircut schedule in <a href="https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-E/section-23.156">23.156(a)(3)</a>, after the threshold. A verifier receives a proof of under 1 KB and checks it in about 15 milliseconds. It learns only a commitment to the trades, a commitment to the collateral, the margin required, the haircut collateral value, and whether the second covers the first. A proof took 1.3 to 1.9 seconds to produce on a 4-core cloud machine.</p>
+<p>We checked it three ways.</p>
+<ul>
+  <li><b>Against an independent model.</b> A separate model written straight from the rule text, in exact fractions, agreed with the circuit on every output for 20,000 generated netting sets, including every maturity boundary, negative replacement costs, and collateral set $1 short of the requirement.</li>
+  <li><b>Tampered figures.</b> For each of five demo proofs we altered each public figure in turn: margin down $1, collateral up $1, the pass bit flipped, either commitment swapped, the threshold lowered by $1, the currency-haircut reading flipped. The verifier rejected all 35.</li>
+  <li><b>Lying provers.</b> Two cheating provers with byte-identical constraints tried to report margin $1 million low or collateral $5 million high on a failing netting set. Neither could produce a proof.</li>
+</ul>
+<p>Building it made three questions in the rule text unavoidable, because the circuit has to answer each one and the answer becomes part of what is proved.</p>
+<ul>
+  <li><b>The currency haircut has to be read one way or the other.</b> As the <a href="derivatives-law-in-lean.html">earlier post</a> noted, the CFTC's text applies the 8% currency add-on twice, where the bank regulators apply it once. The circuit makes the reading a public input. On $15 million of Bunds posted against a dollar swap, the doubled reading cuts collateral value by $1.2 million, and the verifier sees which reading the dealer used.</li>
+  <li><b>The table's maturity buckets don't say where the boundary falls.</b> The rate table says "0&ndash;2 years," "2&ndash;5 years" and "5+ years." A swap of exactly five years is charged either 2% or 4%. On $400 million of notional that is $8 million of gross margin. The circuit puts each boundary in the higher bucket.</li>
+  <li><b>Negative net replacement cost isn't addressed.</b> We floor it at zero, as Basel does, but found no text that says so.</li>
+</ul>
+<p>The proof also certifies the rule's flaws. The earlier post's one-dollar problem carries straight over. A netting set with every trade out of the money to the dealer needs $177.5 million of margin. Add one trade worth $1 to the dealer and it needs $71 million, and a failing book becomes a passing one with a valid proof. Cryptography enforces whatever the rule says, so finding defects in the rule first matters more, not less.</p>
+<p>The biggest caveat is that the proof shows the arithmetic was done right on the committed data. It does not show that the committed data is the real book. A dealer could commit to a fictional portfolio. The fix we would build next is to have someone else sign the commitments. Both sides of a swap hold the same trade record, so each can sign the same hash of it, and a tri-party custodian can sign the hash of the collateral it holds. ISDA's Common Domain Model gives both sides one machine-readable form of each trade, so their hashes match byte for byte. That co-signing step is not built. Other limits:</p>
+<ul>
+  <li>One proof covers 16 trades and 8 collateral items. Real netting sets need batching and recursive proofs, or a zkVM.</li>
+  <li>Most dealers use ISDA SIMM rather than the table. SIMM is deterministic arithmetic and should fit a zkVM, but we haven't tried it.</li>
+  <li>Groth16 needs a trusted setup. The demo's setup was made by us and is not trustworthy for real use.</li>
+  <li>The demo netting sets are made up, in whole dollars and whole days.</li>
+</ul>
+
+<h2>2. Year-end straddle planning is strongly NP-hard</h2>
+<p>A planner with a book of straddles at year end chooses which positions to close. Can the tax-optimal set of closings be computed efficiently? In general, no.</p>
+<p>The model is deliberately small. A corporation holds positions with unrecognized gain, and loss legs that close at year end. Each loss leg lists the gain positions that offset it under §1092(c). Under §1092(a)(1)(A), a loss counts only to the extent it exceeds the unrecognized gain in offsetting positions still open at year end. The corporation also has a capital loss carryover that expires this year (§1212(a)(1)(B)), and corporate capital losses offset only capital gains (§1211(a)). Call a plan clean if it recognizes net capital gain of exactly the carryover, so the expiring loss is fully used and no current tax is due.</p>
+<p>Deciding whether a clean plan exists is NP-hard in two senses.</p>
+<ul>
+  <li><b>Weakly, even with no straddles.</b> Choosing gains that add up to exactly the carryover is Subset Sum. That is mild hardness: dynamic programming over dollar amounts solves it in time that grows with the dollar figures.</li>
+  <li><b>Strongly, because of the straddle rule.</b> Take any graph and a number <i>k</i>. Make each vertex a long position with the same large gain, and each edge a $1 loss leg (one short hedging two longs) that offsets the two longs at its ends. That $1 loss counts only if both longs are closed. Setting the carryover to the right figure forces any clean plan to close exactly <i>k</i> longs and free exactly <i>k</i>(<i>k</i>&minus;1)/2 losses, which happens exactly when the graph has a clique of size <i>k</i>. All the dollar amounts stay small, so the dynamic-programming escape is gone too. Unless P = NP, no algorithm solves this in time polynomial even in the dollar amounts.</li>
+</ul>
+<p>The counterpoint is what makes the result useful to a planner. Without the cap, the problem is easy. Net recognized gain is a submodular function of the set of positions closed, under either reading of how §1092 counts open gain, and submodular functions can be minimized in polynomial time. So the difficulty comes from the straddle graph combined with a hard target, like an expiring carryover, the §1211(b) $3,000 limit or a bracket threshold, not from the straddle rules alone. Put loosely, straddle planning is easy until there is a cap.</p>
+<p>The hardness reductions (Subset Sum and Clique) are machine-checked in Lean 4.26 with no <code>sorry</code>, using only Lean's standard axioms (<code>propext</code> and <code>Quot.sound</code>). Two steps are not formalized: that the reduction runs in polynomial time, which is plain from the construction, and that Clique is NP-complete (Karp, 1972). <!-- TAX-SUBMODULAR-STATUS -->The submodularity result is proved on paper and checked by brute force. A Lean version is written and waiting on a compile.<!-- /TAX-SUBMODULAR-STATUS --> We also checked the reductions by brute force in Python on 1,200 random graphs and all 7,605 graph-and-<i>k</i> pairs on up to five vertices. Because the construction's gains exceed all of its losses, the result holds whether one dollar of open gain can defer several losses or only one, the ambiguity flagged in the earlier post.</p>
+<p>The model leaves out identified straddles, mixed-straddle elections, the wash-sale and short-sale overlays, and §263(g). Whether one short "substantially diminishes the risk" of two longs is a facts-and-circumstances question, so the construction needs only to be legally plausible. The clean-plan objective stands in for a fuller one, such as after-tax present value, which would have the same hard-target structure.</p>
+
+<h2>3. Cumulative voting and Chapter 11 class voting against proportionality axioms</h2>
+<p>Social choice theory has settled on a ladder of proportionality axioms for electing committees: justified representation (JR), proportional justified representation (PJR) and extended justified representation (EJR), from weakest to strongest. Roughly, EJR says a group of holders with enough shares who all approve the same &#8467; candidates should end up with &#8467; approved directors. We tested Delaware cumulative voting (DGCL §214) against them, and Chapter 11 class voting (§1126(c)) against the axioms that fit a yes-or-no vote.</p>
+<h3>Cumulative voting meets EJR only for organized blocs</h3>
+<ul>
+  <li><b>Exact seat guarantee.</b> With N shares voting and k seats, a bloc of S shares can force &#8467; of its candidates onto the board against anything the rest do, with ties broken against it, exactly when (k&minus;&#8467;+1)&middot;&lfloor;Sk/&#8467;&rfloor; &gt; (N&minus;S)&middot;k. That is the Droop quota, S &gt; &#8467;N/(k+1), up to less than one share of rounding. The one-seat case is the textbook formula. The integer form for &#8467; seats with the tie rule is what the next result needs.</li>
+  <li><b>Every strong equilibrium satisfies EJR.</b> Take any vote profile where no group of holders can jointly re-vote so that each of them ends up with more approved directors. Its board satisfies EJR, and so PJR and JR. The proof is short: a group entitled to &#8467; seats but short of them could pool its votes and elect all &#8467;, so the profile wasn't an equilibrium.</li>
+  <li><b>Without coordination, even JR fails.</b> If holders spread votes evenly over the candidates they like, four one-share holders electing two directors can leave the half of the company that agrees on a candidate with nobody. Ordinary Nash equilibria fail too. Two allies holding a third of the shares can each bullet-vote a different favorite and both lose, and neither can fix it alone.</li>
+</ul>
+<p>So cumulative voting's proportionality is a promise to organized blocs, not to sincere voters. Slates and vote-allocation instructions are what turn the guarantee into actual representation. (Straight plurality voting under §216 fails JR outright, since 51% fills every seat.)</p>
+<p>The guarantee also exposes a gap in the removal rule. Under §141(k)(2), a cumulatively elected director can't be removed without cause if the votes against removal would be enough to elect them. The test is applied one director at a time, so a bloc can protect more directors than it can elect. On a five-seat board with 600 shares voting, a 150-share bloc can guarantee one seat but not two. If two of its nominees are seated anyway, say because the majority split its votes badly, each is protected from removal. That is our reading of the statute, not checked against case law.</p>
+<h3>Chapter 11 class voting is well behaved vote by vote, but not group by group</h3>
+<p>A class accepts a plan when accepting creditors hold at least two-thirds of the amount voted and are more than half of the number voting. For all amounts and headcounts, we proved that the test is monotone (an extra yes never turns acceptance into rejection), has no no-show paradox (abstaining never helps a creditor), and that merging two accepting classes gives an accepting class. But how claims are grouped and counted matters a great deal.</p>
+<ul>
+  <li><b>Classification decides outcomes.</b> Two classes that each reject can merge into one that accepts. Class 1 has one creditor voting yes with 3 and one voting no with 1, which passes on amount but fails on headcount. Class 2 has two yes votes totaling 3 and one no with 2, which fails on amount. Pooled, it is 6 of 9 by amount and 3 of 5 by number, and the class accepts.</li>
+  <li><b>Claim-splitting flips the headcount.</b> With P voting yes with 4, Q yes with 1, and R and S no with 1 each, the class passes on amount but fails 2 of 4 on number. Split P's claim between two holders and the class accepts. Per-holder counting and §1126(e) designation are there to stop this. The interest test in §1126(d), which counts amount only, can't be gamed this way.</li>
+  <li><b>The test is not a weighted vote.</b> No assignment of weights to claims and a single quota reproduces it. Seven creditors with claims of 1, 1, 1, 1, 3, 3 and 5 are enough to show this, and every class of six or fewer (with claims from 1 to 9) can be reproduced by weights.</li>
+</ul>
+<p>The theorems were proved with the Z3 solver and checked by exhaustive search over small elections. None of the voting results are in Lean yet. A short search found the one-seat threshold in the economics literature but nothing linking strong equilibria of cumulative voting to EJR, so the novelty is plausible but unconfirmed. Approval-count utility is a modeling choice, and whether a strong equilibrium always exists is open. Every election we searched had one.</p>
+
+<h2>4. Fair division: Nash welfare, then EFX</h2>
+<p>This direction produced no new theorem, and we'll be plain about that. What it did produce is a clearer view of where a result might be.</p>
+<p>The setting is dividing indivisible property, such as an estate in kind, among people who each value the items differently. Assume each person's value for a lot is the sum of their values for its items.</p>
+<p><b>Nash welfare comes first.</b> The maximum Nash welfare split picks the allocation that maximizes the product of everyone's values. It is the best general-purpose answer known. Caragiannis et al. (2016) showed it is always Pareto efficient and EF1, meaning any envy disappears once some single item is removed from the envied lot. When every value takes one of two levels, it is also EFX (Amanatidis et al., 2021). Computing it exactly is hard in general, but good approximations exist.</p>
+<p><b>EFX is the stronger promise, and it is where 2026 moved.</b> EFX asks that envy disappear whichever item is removed from the envied lot. Whether an EFX split always exists was the field's best-known open question until April 2026, when <a href="https://arxiv.org/abs/2604.18216">Akrami et al.</a> found three people and eight items with interacting (submodular) values where none exists. For ordinary additive values it holds for three people and is open from four. <a href="https://arxiv.org/abs/2608.08590">Alkassar, Fouz and Mehlhorn</a> proved it for four people and up to nine items with computer help. Later in the year, <a href="https://arxiv.org/abs/2606.08872">He and Tao</a> showed EFX can fail when dividing chores, and <a href="https://arxiv.org/abs/2610.29201">Mahabadi, Ramakrishnan and Tarnawski</a> showed that EFX and Pareto efficiency can be incompatible with additive goods.</p>
+<p><b>Our search re-proved only what was known.</b> We built an exact search for an additive counterexample: Z3 proposes valuations, a compiled checker tests every allocation, and each EFX allocation it finds rules out a region of valuations. It re-proved that every three-person case with up to seven items has an EFX split, which matches the published theorem. It stalled at four people and eight items, short of the open four-person, ten-item frontier. A local search at four by ten found no counterexample, which is weak evidence at best.</p>
+<p><b>The open question we would pursue is the Nash-welfare cost of insisting on EFX.</b> The 2026 incompatibility result implies that, in some cases, no EFX split is Pareto efficient, so none can be the maximum Nash welfare split, and insisting on EFX must give up some Nash welfare. How much is not known. The best known general guarantee is for a weaker target: if some items may be left undistributed, an EFX split keeping at least half the maximum Nash welfare always exists (Caragiannis, Gravin and Huang, 2019). A small sample estate shows the trade-off. Three heirs with their own values for seven items have a maximum Nash welfare split that isn't EFX. The best EFX split gives up about 4% of Nash welfare, measured as the geometric mean of the heirs' values.<sup class="fn" id="fnref1"><a href="#fn1">1</a></sup> Finding the worst case over all small instances, and whether it stays bounded as instances grow, looks reachable with the same kind of exact search, and the answer would say how much a court or executor gives up by insisting on the stronger standard.</p>
+
+<h2>Methodology</h2>
+<p>Each direction used the strongest check we could run on it. The straddle hardness reduction is machine-checked in Lean, and the Lean file was compiled on a local machine because Lean wouldn't install in our cloud sandbox. The voting and Chapter 11 theorems were proved with Z3 and checked by exhaustive search, but are not in Lean. The margin circuit was checked against an independent reference model, by tampering with its public figures, and with cheating provers. The fair-division search was run with Z3 and rechecked in exact rational arithmetic. Statutory readings in the voting section (§141(k)(2), the Chapter 11 classification point) have not been checked against case law.</p>
+<p>The models are small by design, and each section lists what it leaves out. None of this is legal, tax or investment advice.</p>
+
+<div class="footnotes">
+<ol>
+  <li id="fn1"><p>We also built a checker that takes a proposed estate split and reports which fairness standards it meets, with a witness for each failure and the cash payments that would remove envy. It is how the sample numbers above were computed. In the sample, the maximum Nash welfare split gives the heirs $380,000, $360,000 and $175,000 by their own values, and the best EFX split gives $380,000, $240,000 and $233,000. The estate is made up. <a class="back" href="#fnref1">&#8617;</a></p></li>
+</ol>
+</div>
+
+</body>
+</html>
