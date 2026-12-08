@@ -1,9 +1,0 @@
-{"event": "start", "n": 3, "m": 7, "time": "Tue Dec  8 05:39:35 2026"}
-{"event": "iter", "n": 3, "m": 7, "iter": 25, "cuts": 75, "efx_count_last": 24, "best_slack_last": 0.1970149253731343, "elapsed": 1.7}
-{"event": "iter", "n": 3, "m": 7, "iter": 50, "cuts": 150, "efx_count_last": 29, "best_slack_last": 0.15714285714285714, "elapsed": 11.6}
-{"event": "iter", "n": 3, "m": 7, "iter": 75, "cuts": 225, "efx_count_last": 22, "best_slack_last": 0.041666666666666685, "elapsed": 21.7}
-{"event": "iter", "n": 3, "m": 7, "iter": 100, "cuts": 300, "efx_count_last": 15, "best_slack_last": 0.0733333333333333, "elapsed": 51.4}
-{"event": "iter", "n": 3, "m": 7, "iter": 125, "cuts": 375, "efx_count_last": 7, "best_slack_last": 0.04117647058823526, "elapsed": 91.5}
-{"event": "iter", "n": 3, "m": 7, "iter": 150, "cuts": 450, "efx_count_last": 7, "best_slack_last": 0.005154639175257825, "elapsed": 164.7}
-{"event": "iter", "n": 3, "m": 7, "iter": 175, "cuts": 525, "efx_count_last": 4, "best_slack_last": 0.0026178010471204494, "elapsed": 283.6}
-{"event": "UNSAT_no_counterexample", "n": 3, "m": 7, "cuts": 549, "iters": 183, "elapsed": 354.2}
