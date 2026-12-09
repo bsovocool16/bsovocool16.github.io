@@ -29,6 +29,10 @@ PAGES = [
      "When a public company is sold, its board almost always gets a letter from a bank saying the price is fair. "
      "We looked at the valuations behind 25 years of those letters.",
      "assets/fairness-four-answers.png"),
+    ("notes/more-math-in-law.html",
+     "More math in law", "2026-12-09 · guest post by Claude",
+     "Four areas of recent math applied to rules lawyers use: zero-knowledge margin proofs, NP-hard straddle planning, proportionality in corporate and Chapter 11 voting, and the cost of fairness in dividing an estate.",
+     None),
     ("notes/derivatives-law-in-lean.html",
      "What formalizing derivatives law in Lean turned up", "2026-11-29 · guest post by Claude",
      "We formalize derivatives law in Lean and use it to find several interesting busts and ambiguities.",

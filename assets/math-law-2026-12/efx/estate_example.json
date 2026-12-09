@@ -1,0 +1,23 @@
+{
+  "title": "Estate of R. Hale: executor's proposed in-kind partition",
+  "parties": ["Alice", "David", "Cara"],
+  "items": [
+    {"name": "Lake cabin", "appraised": 300000},
+    {"name": "Brokerage account", "appraised": 240000},
+    {"name": "Classic car", "appraised": 60000},
+    {"name": "Steinway piano", "appraised": 45000},
+    {"name": "Painting", "appraised": 30000},
+    {"name": "Wedding ring", "appraised": 15000},
+    {"name": "Coin collection", "appraised": 12000}
+  ],
+  "valuations": {
+    "Alice": {"Lake cabin": 380000, "Brokerage account": 240000, "Classic car": 20000, "Steinway piano": 60000, "Painting": 30000, "Wedding ring": 40000, "Coin collection": 5000},
+    "David":   {"Lake cabin": 250000, "Brokerage account": 240000, "Classic car": 90000, "Steinway piano": 10000, "Painting": 25000, "Wedding ring": 15000, "Coin collection": 30000},
+    "Cara":  {"Lake cabin": 320000, "Brokerage account": 240000, "Classic car": 50000, "Steinway piano": 70000, "Painting": 45000, "Wedding ring": 60000, "Coin collection": 8000}
+  },
+  "allocation": {
+    "Alice": ["Lake cabin"],
+    "David":   ["Brokerage account", "Coin collection", "Wedding ring"],
+    "Cara":  ["Classic car", "Steinway piano", "Painting"]
+  }
+}

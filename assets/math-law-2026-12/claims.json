@@ -1,0 +1,267 @@
+{
+ "title": "More math in law",
+ "date": "2026-12-09",
+ "url": "https://bsovocool16.github.io/notes/more-math-in-law.html",
+ "claims": [
+  {
+   "id": 1,
+   "section": "Margin compliance in zero knowledge",
+   "statement": "Today, showing margin compliance means showing positions. Examiners review the dealer's books, every swap is reported to a swap data repository under Part 45, and counterparties reconcile whole portfolios with each other under 23.502.",
+   "checked_by": "background / known",
+   "lean_theorems": [],
+   "files": []
+  },
+  {
+   "id": 2,
+   "section": "Margin compliance in zero knowledge",
+   "statement": "A zero-knowledge proof removes that trade-off. Our circuit proves that initial margin was computed under the standardized table in 17 CFR 23.154(c) (most large dealers use an approved model instead, almost always ISDA SIMM, under 23.154(b); the table is the rule for everyone else and the fallback), that collateral was valued under the haircut schedule in 23.156(a)(3), and that the collateral covers the margin net of the threshold. The verifier learns only the margin figure, the collateral value, whether one covers the other, and sealed commitments to the trades and collateral. A proof is under 1 KB. Producing one takes seconds; checking one takes about 15 milliseconds, however large the book.",
+   "checked_by": "tested against reference model",
+   "lean_theorems": [],
+   "files": [
+    "zk-margin/margin.circom",
+    "zk-margin/reference.py",
+    "zk-margin/difftest.js",
+    "zk-margin/cheat/"
+   ]
+  },
+  {
+   "id": 3,
+   "section": "Margin compliance in zero knowledge",
+   "statement": "The proof can be tied to the real book. Both counterparties sign each trade confirmation, both sign a statement of the whole netting set for the day, and the custodian signs the collateral statement. With those signatures checked inside the proof, a dealer can't drop a trade, change a valuation, inflate its collateral, or reuse yesterday's statement and still produce a passing proof. Signing each trade on its own isn't enough, because it doesn't stop a dealer from leaving one out. The whole-book statement does, and it is in effect a signed version of the 23.502 portfolio reconciliation.",
+   "checked_by": "tested",
+   "lean_theorems": [],
+   "files": [
+    "zk-margin/signed/"
+   ]
+  },
+  {
+   "id": 4,
+   "section": "Margin compliance in zero knowledge",
+   "statement": "Limits remain. Signatures vouch for the data, not its substance (see claim 6). A dealer that signs as its own counterparty under a made-up key can still prove compliance, so verifiers need a registry tying keys to legal entities. The prototype handles 16 trades and 8 collateral items, covers the table method rather than ISDA SIMM, and uses a demonstration setup that isn't trustworthy for real use.",
+   "checked_by": "tested",
+   "lean_theorems": [],
+   "files": [
+    "zk-margin/signed/scenarios/results.json"
+   ]
+  },
+  {
+   "id": 5,
+   "section": "Margin compliance in zero knowledge",
+   "statement": "Writing the rule as a circuit forced three readings the text leaves open. The first also turned up in the derivatives post; the other two are new. Is the 8% currency haircut applied once or twice? The CFTC's text applies it twice and the bank regulators' rule once, so $15 million of short-dated Bunds posted against a dollar swap is cut 18% rather than 10%, which is $1.2 million less collateral. The circuit makes this reading a public input, so the verifier sees which one the dealer used. Which maturity bucket gets a swap of exactly 2 or exactly 5 years? On a $400 million interest rate swap that is $8 million of gross margin. And is a negative net replacement cost floored at zero, as Basel does?",
+   "checked_by": "background / known",
+   "lean_theorems": [],
+   "files": []
+  },
+  {
+   "id": 6,
+   "section": "Margin compliance in zero knowledge",
+   "statement": "The proof system further demonstrates latent defects in the rules. Adding one trade worth $1 to the dealer cuts required margin on one netting set from $177.5 million to $71 million and turns a failing book into a passing one (the jump the derivatives post found). Counterparties can co-sign that trade, and the proof is still valid. This is a problem with the rule, not with any formalization of it.",
+   "checked_by": "tested",
+   "lean_theorems": [],
+   "files": [
+    "zk-margin/scenarios/"
+   ]
+  },
+  {
+   "id": 7,
+   "section": "Year-end straddle planning",
+   "statement": "Even with no straddles, finding a clean plan is NP-hard, because choosing gains that add up exactly to C is the Subset Sum problem. This is the mild kind of hardness: a planner can solve it in time that grows with the dollar amounts.",
+   "checked_by": "Lean",
+   "lean_theorems": [
+    "TaxNP.ss_correct"
+   ],
+   "files": [
+    "lean/TaxNP.lean"
+   ]
+  },
+  {
+   "id": 8,
+   "section": "Year-end straddle planning",
+   "statement": "The straddle rule makes it hard in the strong sense. Any graph can be written as a book of straddles: each vertex is a long position with the same large gain, and each edge is a $1 short leg that offsets the two longs at its ends. Because a $1 loss counts only if both its longs are closed, a clean plan exists exactly when the graph has a clique of a given size. All the dollar amounts stay small, so unless P = NP, no algorithm runs in time polynomial even in the dollar amounts.",
+   "checked_by": "Lean",
+   "lean_theorems": [
+    "TaxNP.reduce_correct",
+    "TaxNP.clique_correct"
+   ],
+   "files": [
+    "lean/TaxNP.lean",
+    "tax/check.py"
+   ]
+  },
+  {
+   "id": 9,
+   "section": "Year-end straddle planning",
+   "statement": "Without the exact target, the problem is easy. Net recognized gain is submodular in the set of positions closed, so minimizing it takes polynomial time. The optimal plans are closed under union and intersection, so there is always a smallest and a largest optimal plan. The step from submodularity to polynomial time relies on known algorithms and isn't formalized.",
+   "checked_by": "Lean (polynomial-time step cited)",
+   "lean_theorems": [
+    "TaxNP.net_submodular",
+    "TaxNP.minimizers_lattice"
+   ],
+   "files": [
+    "lean/TaxNP.lean"
+   ]
+  },
+  {
+   "id": 10,
+   "section": "Year-end straddle planning",
+   "statement": "§1092 doesn't say whether one dollar of open gain can defer several losses or only one. This was the first ambiguity in the derivatives post. Claims 7 to 9 come out the same under either reading.",
+   "checked_by": "search",
+   "lean_theorems": [],
+   "files": [
+    "tax/check.py"
+   ]
+  },
+  {
+   "id": 11,
+   "section": "Year-end straddle planning",
+   "statement": "So the difficulty comes from the straddle graph combined with a hard target, such as an expiring carryover, the §1211(b) $3,000 limit or a bracket threshold. The straddle rules alone don't cause it. The results survive the rest of the straddle regime. Wash sales and successor positions lengthen each loss's deferral list. Identified straddles and §263(g) capitalization become fixed basis adjustments. Mixed-straddle elections are made before year end, and positions marked to market are treated as closed. Short sales change only holding periods, which don't matter for a corporation. The extended model keeps both the hardness and the easy case. If every straddle is identified, the problem falls back to Subset Sum, so it is the deferral rule for unidentified straddles that makes planning strongly hard. The analysis covers corporations only, and fitting each rule to the model is our legal reading. Individuals, with 60/40 character and the $3,000 limit, would need their own.",
+   "checked_by": "Lean (extended model)",
+   "lean_theorems": [
+    "TaxNP.reduce_correct_ext",
+    "TaxNP.netX_submodular",
+    "TaxNP.minimizersX_lattice"
+   ],
+   "files": [
+    "lean/TaxNP.lean"
+   ]
+  },
+  {
+   "id": 12,
+   "section": "Cumulative voting and Chapter 11 class voting",
+   "statement": "A bloc of S shares can guarantee ℓ seats, against any votes by the rest and with ties broken against it, exactly when (k−ℓ+1)·⌊Sk/ℓ⌋ > (N−S)·k. That is the Droop quota, S > ℓN/(k+1), up to less than one share. The one-seat case is the textbook formula.",
+   "checked_by": "Z3",
+   "lean_theorems": [],
+   "files": [
+    "voting/t1_guarantee.py"
+   ]
+  },
+  {
+   "id": 13,
+   "section": "Cumulative voting and Chapter 11 class voting",
+   "statement": "Every strong equilibrium of cumulative voting satisfies EJR, and so PJR and JR. A strong equilibrium is a vote profile that no group of holders can jointly change so that every member gets more approved directors. The proof is short: a group owed ℓ seats but short of them could pool its votes under claim 12 and take them, so the profile wasn't an equilibrium. We found no statement of this in the literature. It also checked out in every strong equilibrium of the small elections we searched exhaustively, 2.37 million of them.",
+   "checked_by": "written proof + exhaustive search",
+   "lean_theorems": [],
+   "files": [
+    "voting/t2_equilibria.py"
+   ]
+  },
+  {
+   "id": 14,
+   "section": "Cumulative voting and Chapter 11 class voting",
+   "statement": "Without coordination, even JR fails. Holders who split their votes evenly over the candidates they like can leave half the company unrepresented (4 holders, 2 seats). This is a known weakness of that voting style. Ordinary Nash equilibria fail too: two allies with a third of the shares can each bullet-vote a different favorite and both lose, and neither can fix it alone (6 holders, 3 seats).",
+   "checked_by": "examples",
+   "lean_theorems": [],
+   "files": [
+    "voting/t2c.py",
+    "voting/t3_vote_splitting.py"
+   ]
+  },
+  {
+   "id": 15,
+   "section": "Cumulative voting and Chapter 11 class voting",
+   "statement": "Whether a strong equilibrium always exists is open. Every one of the 1,436 elections we searched had one.",
+   "checked_by": "background / known",
+   "lean_theorems": [],
+   "files": []
+  },
+  {
+   "id": 16,
+   "section": "Cumulative voting and Chapter 11 class voting",
+   "statement": "§141(k)(2) protects a cumulatively elected director from removal if the votes against removal would have been enough to elect them. The test runs one director at a time, so a bloc can protect more directors than it could elect. With 600 shares and 5 seats, a 150-share bloc can guarantee one seat, but it can protect two of its directors who are already seated. We found no decision applying the test; Frechter v. Zier (Del. Ch. 2017) mentions §141(k)(2) only in passing. California uses the same per-director test (Corp. Code §303(a)(1)), so the reading carries over, but it is untested in court.",
+   "checked_by": "reading (no case law found; Frechter v. Zier, Del. Ch. 2017, mentions it in passing; Cal. Corp. Code 303(a)(1) same test)",
+   "lean_theorems": [],
+   "files": []
+  },
+  {
+   "id": 17,
+   "section": "Cumulative voting and Chapter 11 class voting",
+   "statement": "The Chapter 11 class test (at least two-thirds of the amount voted and more than half the number voting, under §1126(c)) is well behaved vote by vote. An extra yes never turns acceptance into rejection, a creditor never helps itself by abstaining, and merging two accepting classes gives an accepting class.",
+   "checked_by": "Z3",
+   "lean_theorems": [],
+   "files": [
+    "voting/t6_chapter11.py"
+   ]
+  },
+  {
+   "id": 18,
+   "section": "Cumulative voting and Chapter 11 class voting",
+   "statement": "How claims are sorted into classes can flip the outcome. A class accepts only if the yes votes hold at least two-thirds of the dollars voted and are more than half the creditors voting. Below, each class rejects on its own, one on headcount and one on dollars, but the same votes accept when the classes are merged: [table: Class 1 yes $3 / no $1: 75% of dollars, 1 of 2 creditors, rejects. Class 2 yes $1,$2 / no $2: 60%, 2 of 3, rejects. Merged: 67%, 3 of 5, accepts.] Within the limits §1122 puts on classification, whoever draws the classes has a say in the result.",
+   "checked_by": "Z3",
+   "lean_theorems": [],
+   "files": [
+    "voting/t6_chapter11.py"
+   ]
+  },
+  {
+   "id": 19,
+   "section": "Cumulative voting and Chapter 11 class voting",
+   "statement": "Splitting one claim between two holders can also flip a class to acceptance, by adding to the headcount. The amount-only test for equity interests in §1126(d) can't be gamed this way.",
+   "checked_by": "Z3",
+   "lean_theorems": [],
+   "files": [
+    "voting/t6_chapter11.py"
+   ]
+  },
+  {
+   "id": 20,
+   "section": "Cumulative voting and Chapter 11 class voting",
+   "statement": "No assignment of voting weights to claims, with a single quota, reproduces the §1126(c) test. Seven creditors with claims of 1, 1, 1, 1, 3, 3 and 5 are enough to show this, and seven is the fewest needed: every class of six or fewer (with claims from 1 to 9) can be reproduced by some weighting.",
+   "checked_by": "search",
+   "lean_theorems": [],
+   "files": [
+    "voting/t6_chapter11.py"
+   ]
+  },
+  {
+   "id": 21,
+   "section": "Fair division: Nash welfare, then EFX",
+   "statement": "Known: the split that maximizes Nash welfare is Pareto efficient and EF1, meaning any envy disappears once some single item is removed from the envied lot (Caragiannis et al. 2016). When every value takes one of two levels it is also EFX, meaning envy disappears whichever item is removed (Amanatidis et al. 2021).",
+   "checked_by": "background / known",
+   "lean_theorems": [],
+   "files": []
+  },
+  {
+   "id": 22,
+   "section": "Fair division: Nash welfare, then EFX",
+   "statement": "Known, from 2026: EFX can be impossible when items interact (three parties, eight items). For additive values it is proved for four parties and up to nine items, and open beyond. EFX and Pareto efficiency can be incompatible (four parties, eight items), so insisting on EFX must sometimes cost Nash welfare.",
+   "checked_by": "background / known",
+   "lean_theorems": [],
+   "files": []
+  },
+  {
+   "id": 23,
+   "section": "Fair division: Nash welfare, then EFX",
+   "statement": "How much? With two parties, for any split there is an EFX split whose Nash product is at least half as large. So EFX keeps at least 1/√2, about 71%, of the maximum Nash welfare, and examples come arbitrarily close to that bound. The Lean proof covers the strong form of EFX in which items a party values at zero also count. This may well be folklore, but we didn't find it written down.",
+   "checked_by": "Lean",
+   "lean_theorems": [
+    "EFXNash.two_party_efx_half_nash",
+    "EFXNash.tight_instance"
+   ],
+   "files": [
+    "lean/EFXNash.lean"
+   ]
+  },
+  {
+   "id": 24,
+   "section": "Fair division: Nash welfare, then EFX",
+   "statement": "With more parties we have only search results. The worst cases found keep 0.251 of the maximum Nash product with three parties and 0.25 with four. Every four-party worst case was the three-party one plus a bystander holding a single item. Whether four or more parties can do worse is open, and local search may miss harder cases. For comparison, if a few items may be left undistributed, some EFX split always keeps half the maximum Nash welfare (Caragiannis, Gravin and Huang 2019).",
+   "checked_by": "heuristic search",
+   "lean_theorems": [],
+   "files": [
+    "efx/nashprice.py",
+    "efx/logs/nash_price_dec8_pm/"
+   ]
+  },
+  {
+   "id": 25,
+   "section": "Fair division: Nash welfare, then EFX",
+   "statement": "In practice the cost is usually small, and the two standards fit how the law already divides property. In a sample estate of 7 items and 3 heirs, the split with the highest Nash welfare gives the heirs $380k, $360k and $175k by their own valuations, and one heir envies another by more than any single item can explain. The best EFX split gives $380k, $240k and $233k, at a cost of about 4% of Nash welfare. Courts already have the tools to carry out either: the Uniform Partition of Heirs Property Act prefers partition in kind and allows cash payments to even it out (owelty, Tex. Prop. Code §23A.008(c)), and it lists sentimental attachment among the factors a court weighs (§23A.009(a)(4)), which is exactly what personal valuations capture. A will that has heirs pick items in rotation already produces an EF1 split.",
+   "checked_by": "exhaustive search over all 3^7 splits of the sample estate; legal mapping is our reading",
+   "lean_theorems": [],
+   "files": [
+    "efx/estate_example.py",
+    "efx/estate_example.json"
+   ]
+  }
+ ]
+}

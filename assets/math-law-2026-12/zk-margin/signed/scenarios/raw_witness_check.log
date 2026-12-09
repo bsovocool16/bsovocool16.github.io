@@ -1,0 +1,3 @@
+wire 81 holds 900000000 (expect 900000000)
+edited witness satisfies R1CS: false
+proof from edited witness verifies: false
