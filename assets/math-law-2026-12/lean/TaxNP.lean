@@ -328,4 +328,152 @@ theorem minimizers_lattice (I : TaxInstance) (A B : Nat → Bool)
     have := hA c
     omega
 
+/-! ## Extended model: identified and mixed straddles, wash and short sales, §263(g)
+
+How each rule enters the model (see README for citations):
+
+* **Wash sales and successor positions** (Reg. 1.1092(b)-1T(a)(2)): a loss is
+  deferred to the extent of unrecognized gain in successor positions, offsetting
+  positions, and positions offsetting a successor. That is the same
+  `max(0, loss − open gain)` form with a longer list of positions per loss leg,
+  so the base `TaxInstance` already covers it. Disallowance under §1091 when a
+  substantially identical position is bought within 30 days can only raise net
+  gain, so it never helps a gain-minimizing plan.
+* **Identified straddles** (§1092(a)(2)): identified before the close of the day
+  the straddle is created, so fixed at year end. The loss is not recognized; it
+  increases the basis of the offsetting positions in proportion to their
+  unrecognized gain. Closing such a position then recognizes `gain − basis
+  increase`, which is a per-position adjustment `adj i`.
+* **§263(g)**: interest and carrying charges allocable to a straddle position are
+  capitalized into basis. That is also a per-position adjustment `adj i`.
+* **Mixed straddles** (§1256 contracts; §1256(d), Reg. 1.1092(b)-2T, -3T, -4T):
+  every election is made at entry or by the prior year's return due date, so it
+  is fixed at year end. §1256 contracts are marked to market at year end, and
+  positions in a mixed straddle account are marked daily, so the planner cannot
+  leave them open: `forced i = true`. The 60/40 and account caps change only
+  character, which does not affect a corporation's tax rate.
+* **Short sales** (Reg. 1.1092(b)-2T): these change holding periods only, so they
+  have no effect on a corporation's tax.
+-/
+
+/-- `sumToI m f = f 0 + ... + f (m-1)` over the integers. -/
+def sumToI : Nat → (Nat → Int) → Int
+  | 0, _ => 0
+  | m + 1, f => sumToI m f + f m
+
+structure ExtInstance extends TaxInstance where
+  /-- position must be closed (§1256 mark-to-market, mixed straddle account) -/
+  forced : Nat → Bool
+  /-- basis increase on closing (identified-straddle loss allocation, §263(g)) -/
+  adj : Nat → Int
+
+def adjSum (E : ExtInstance) (c : Nat → Bool) : Int :=
+  sumToI E.n (fun i => if c i then E.adj i else 0)
+
+def netX (E : ExtInstance) (c : Nat → Bool) : Int :=
+  net E.toTaxInstance c - adjSum E c
+
+def Feasible (E : ExtInstance) (c : Nat → Bool) : Prop :=
+  ∀ i, E.forced i = true → c i = true
+
+def CleanPlanExistsX (E : ExtInstance) : Prop :=
+  ∃ c : Nat → Bool, Feasible E c ∧ netX E c = E.carryover
+
+theorem ite_int_modular (a b : Bool) (g : Int) :
+    (if a then g else 0) + (if b then g else 0)
+      = (if (a || b) then g else 0) + (if (a && b) then g else 0) := by
+  cases a <;> cases b <;> simp
+
+theorem sumToI_modular (A B : Nat → Bool) (g : Nat → Int) : ∀ m,
+    sumToI m (fun i => if A i then g i else 0) + sumToI m (fun i => if B i then g i else 0)
+      = sumToI m (fun i => if (A i || B i) then g i else 0)
+        + sumToI m (fun i => if (A i && B i) then g i else 0)
+  | 0 => rfl
+  | m + 1 => by
+    have ih := sumToI_modular A B g m
+    have hp := ite_int_modular (A m) (B m) (g m)
+    simp only [sumToI]
+    omega
+
+theorem adjSum_modular (E : ExtInstance) (A B : Nat → Bool) :
+    adjSum E A + adjSum E B
+      = adjSum E (fun i => A i || B i) + adjSum E (fun i => A i && B i) :=
+  sumToI_modular A B E.adj E.n
+
+/-- Submodularity survives all the added rules. -/
+theorem netX_submodular (E : ExtInstance) (A B : Nat → Bool) :
+    netX E (fun i => A i || B i) + netX E (fun i => A i && B i) ≤ netX E A + netX E B := by
+  have h1 := net_submodular E.toTaxInstance A B
+  have h2 := adjSum_modular E A B
+  unfold netX
+  omega
+
+/-- Plans that respect mark-to-market are closed under union and intersection. -/
+theorem feasible_union_inter (E : ExtInstance) (A B : Nat → Bool)
+    (hA : Feasible E A) (hB : Feasible E B) :
+    Feasible E (fun i => A i || B i) ∧ Feasible E (fun i => A i && B i) := by
+  unfold Feasible at *
+  constructor
+  · intro i h
+    simp [hA i h]
+  · intro i h
+    simp [hA i h, hB i h]
+
+/-- Optimal feasible plans are closed under union and intersection. -/
+theorem minimizersX_lattice (E : ExtInstance) (A B : Nat → Bool)
+    (fA : Feasible E A) (fB : Feasible E B)
+    (hA : ∀ c, Feasible E c → netX E A ≤ netX E c)
+    (hB : ∀ c, Feasible E c → netX E B ≤ netX E c) :
+    (∀ c, Feasible E c → netX E (fun i => A i || B i) ≤ netX E c) ∧
+      (∀ c, Feasible E c → netX E (fun i => A i && B i) ≤ netX E c) := by
+  have hf := feasible_union_inter E A B fA fB
+  have hs := netX_submodular E A B
+  have hAu := hA _ hf.1
+  have hAi := hA _ hf.2
+  have hBu := hB _ hf.1
+  have hBi := hB _ hf.2
+  constructor
+  · intro c hc
+    have := hB c hc
+    omega
+  · intro c hc
+    have := hA c hc
+    omega
+
+/-- The base model is the special case with nothing forced and no adjustments. -/
+def ofBase (I : TaxInstance) : ExtInstance :=
+  { toTaxInstance := I, forced := fun _ => false, adj := fun _ => 0 }
+
+theorem sumToI_zero (c : Nat → Bool) : ∀ m,
+    sumToI m (fun i => if c i then (0 : Int) else 0) = 0
+  | 0 => rfl
+  | m + 1 => by
+    have ih := sumToI_zero c m
+    simp only [sumToI]
+    rw [ih]
+    cases c m <;> simp
+
+theorem netX_ofBase (I : TaxInstance) (c : Nat → Bool) : netX (ofBase I) c = net I c := by
+  have h : adjSum (ofBase I) c = 0 := sumToI_zero c I.n
+  unfold netX
+  rw [h]
+  exact Int.sub_zero (net I c)
+
+theorem ofBase_iff (I : TaxInstance) : CleanPlanExistsX (ofBase I) ↔ CleanPlanExists I := by
+  constructor
+  · rintro ⟨c, _, hc⟩
+    exact ⟨c, by rw [← netX_ofBase I c]; exact hc⟩
+  · rintro ⟨c, hc⟩
+    refine ⟨c, ?_, ?_⟩
+    · unfold Feasible
+      intro i h
+      simp [ofBase] at h
+    · rw [netX_ofBase I c]
+      exact hc
+
+/-- Strong NP-hardness survives the extended rules: CLIQUE still reduces. -/
+theorem reduce_correct_ext (n : Nat) (edges : List (Nat × Nat)) (k K : Nat) :
+    KSub n edges k K ↔ CleanPlanExistsX (ofBase (reduce n edges k K)) :=
+  (reduce_correct n edges k K).trans (ofBase_iff _).symm
+
 end TaxNP

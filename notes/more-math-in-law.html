@@ -74,6 +74,7 @@
   blockquote.reg mark { background: none; color: inherit; border: 1.5px solid #c1121f; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   .ann { font-size: 0.8rem; color: #c1121f; margin: 0 0 1.25rem 0; }
   ol li { margin-bottom: 0.6rem; }
+  ol li.cont { list-style: none; }
   p.model { font-size: 0.9rem; color: var(--quiet); }
   .nashfig { margin: 0.75rem 0 0.5rem 0; }
   .nashfig svg { width: 100%; height: auto; max-width: 520px; display: block; }
@@ -130,7 +131,8 @@
   <li id="c8">The straddle rule makes it hard in the strong sense. Any graph can be written as a book of straddles: each vertex is a long position with the same large gain, and each edge is a $1 short leg that offsets the two longs at its ends. Because a $1 loss counts only if both its longs are closed, a clean plan exists exactly when the graph has a clique of a given size. All the dollar amounts stay small, so unless P = NP, no algorithm runs in time polynomial even in the dollar amounts. Machine-checked in Lean.</li>
   <li id="c9">Without the exact target, the problem is easy. Net recognized gain is submodular in the set of positions closed, so minimizing it takes polynomial time. The optimal plans are closed under union and intersection, so there is always a smallest and a largest optimal plan. Both properties are machine-checked in Lean. The step from submodularity to polynomial time relies on known algorithms and isn't formalized.</li>
   <li id="c10">§1092 doesn't say whether one dollar of open gain can defer several losses or only one. This was the first ambiguity in the derivatives post. Claims 7 to 9 come out the same under either reading.</li>
-  <li id="c11">So the difficulty comes from the straddle graph combined with a hard target, such as an expiring carryover, the §1211(b) $3,000 limit or a bracket threshold. The straddle rules alone don't cause it. The model doesn't yet cover identified or mixed straddles, wash sales, short sales or §263(g).</li>
+  <li id="c11">So the difficulty comes from the straddle graph combined with a hard target, such as an expiring carryover, the §1211(b) $3,000 limit or a bracket threshold. The straddle rules alone don't cause it.</li>
+  <li id="c11b" class="cont">The results survive the rest of the straddle regime. Wash sales and successor positions lengthen each loss's deferral list. Identified straddles and §263(g) capitalization become fixed basis adjustments. Mixed-straddle elections are made before year end, and positions marked to market are treated as closed. Short sales change only holding periods, which don't matter for a corporation. The extended model keeps both the hardness and the easy case, machine-checked in Lean. One rule turns out to carry the strong hardness: if every straddle is identified, the problem falls back to Subset Sum, so it is the deferral rule for unidentified straddles that makes planning strongly hard. Fitting each rule to the model is our legal reading, and the analysis covers corporations only. Individuals, with 60/40 character and the $3,000 limit, would need their own.</li>
 </ol>
 
 <h2>C. Cumulative voting and Chapter 11 class voting</h2>

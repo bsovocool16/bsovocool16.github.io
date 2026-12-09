@@ -114,10 +114,16 @@
   {
    "id": 11,
    "section": "Year-end straddle planning",
-   "statement": "So the difficulty comes from the straddle graph combined with a hard target, such as an expiring carryover, the §1211(b) $3,000 limit or a bracket threshold. The straddle rules alone don't cause it.",
-   "checked_by": "background / known",
-   "lean_theorems": [],
-   "files": []
+   "statement": "So the difficulty comes from the straddle graph combined with a hard target, such as an expiring carryover, the §1211(b) $3,000 limit or a bracket threshold. The straddle rules alone don't cause it. The results survive wash sales and successor positions, identified straddles, §263(g) and mixed-straddle elections (extended model machine-checked in Lean); if every straddle is identified the problem is only weakly NP-hard. Rule-to-model mapping is a legal reading; corporations only.",
+   "checked_by": "Lean (extended model)",
+   "lean_theorems": [
+    "TaxNP.reduce_correct_ext",
+    "TaxNP.netX_submodular",
+    "TaxNP.minimizersX_lattice"
+   ],
+   "files": [
+    "lean/TaxNP.lean"
+   ]
   },
   {
    "id": 12,
