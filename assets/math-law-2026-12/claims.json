@@ -1,295 +1,250 @@
 {
- "title": "Four results from pointing recent math at law",
- "date": "2026-12-08",
- "url": "https://bsovocool16.github.io/notes/recent-math-meets-law.html",
+ "title": "More math in law",
+ "date": "2026-12-09",
+ "url": "https://bsovocool16.github.io/notes/more-math-in-law.html",
  "claims": [
   {
    "id": 1,
    "section": "Margin compliance in zero knowledge",
-   "statement": "A Groth16 circuit proves that 17 CFR 23.154(c) table initial margin and the 23.156(a)(3) haircuts were computed and covered, net of the threshold. It reveals only commitments, the initial margin, the haircut collateral value and a pass/fail bit. Proofs are under 1 KB and verify in about 15 ms.",
-   "checks": [
-    "test"
-   ],
+   "statement": "Today, showing margin compliance means showing positions. Examiners review the dealer's books, every swap is reported to a swap data repository under Part 45, and counterparties reconcile whole portfolios with each other under 23.502.",
+   "checked_by": "background / known",
    "lean_theorems": [],
-   "evidence": "[test] zk-margin/margin.circom"
+   "files": []
   },
   {
    "id": 2,
    "section": "Margin compliance in zero knowledge",
-   "statement": "The circuit matched an independent exact-fraction model on all outputs for 20,000 netting sets. It rejected all 35 tampered public figures, and both lying provers failed.",
-   "checks": [
-    "test"
-   ],
+   "statement": "A zero-knowledge proof removes that trade-off. Our circuit proves that initial margin was computed under the standardized table in 17 CFR 23.154(c), that collateral was valued under the haircut schedule in 23.156(a)(3), and that the collateral covers the margin net of the threshold. The verifier learns only the margin figure, the collateral value, whether one covers the other, and sealed commitments to the trades and collateral. A proof is under 1 KB and checks in about 15 milliseconds.",
+   "checked_by": "tested against reference model",
    "lean_theorems": [],
-   "evidence": "[test] reference.py, difftest.js, cheat/"
+   "files": [
+    "zk-margin/margin.circom",
+    "zk-margin/reference.py",
+    "zk-margin/difftest.js",
+    "zk-margin/cheat/"
+   ]
   },
   {
    "id": 3,
    "section": "Margin compliance in zero knowledge",
-   "statement": "Signed-book version: both counterparties sign every trade confirmation and a whole-book valuation statement for the as-of date, and the custodian signs the collateral statement. All 35 EdDSA signatures are checked inside the proof (326k constraints, about 15 s to prove, 10 ms to verify, 805-byte proof). Starting from an honest failing book, every tamper that would flip it to PASS fails to prove: a dropped trade, a re-marked valuation, inflated cash, yesterday's statement, an altered notional, a forged counterparty signature.",
-   "checks": [
-    "test"
-   ],
+   "statement": "The proof can be tied to the real book. Both counterparties sign each trade confirmation, both sign a statement of the whole netting set for the day, and the custodian signs the collateral statement. With those signatures checked inside the proof, a dealer can't drop a trade, change a valuation, inflate its collateral, or reuse yesterday's statement and still produce a passing proof. Signing each trade on its own isn't enough, because it doesn't stop a dealer from leaving one out. The whole-book statement does, and it is in effect a signed version of the 23.502 portfolio reconciliation.",
+   "checked_by": "tested",
    "lean_theorems": [],
-   "evidence": "[test] zk-margin/signed/"
+   "files": [
+    "zk-margin/signed/"
+   ]
   },
   {
    "id": 4,
    "section": "Margin compliance in zero knowledge",
-   "statement": "Proving forces three readings into the open. Is the 8% FX add-on applied once or twice (a public bit; $1.2M on $15M of Bunds)? Which bucket gets exactly 2 or exactly 5 years? Is negative net replacement cost floored at 0?",
-   "checks": [
-    "reading"
-   ],
+   "statement": "Limits remain. Signatures vouch for the data, not its substance (see claim 6). A dealer that signs as its own counterparty under a made-up key can still prove compliance, so verifiers need a registry tying keys to legal entities. The prototype handles 16 trades and 8 collateral items, covers the table method rather than ISDA SIMM, and uses a demonstration setup that isn't trustworthy for real use.",
+   "checked_by": "tested",
    "lean_theorems": [],
-   "evidence": "[reading]"
+   "files": [
+    "zk-margin/signed/scenarios/results.json"
+   ]
   },
   {
    "id": 5,
    "section": "Margin compliance in zero knowledge",
-   "statement": "The proof certifies the rule's defects too. One $1 trade cuts required initial margin from $177.5M to $71M and turns FAIL into PASS.",
-   "checks": [
-    "test"
-   ],
+   "statement": "Writing the rule as a circuit forced three readings the text leaves open. Is the 8% currency haircut applied once or twice? The CFTC's text applies it twice while the bank regulators apply it once, which is $1.2 million on $15 million of Bunds. The circuit makes the reading a public input, so the verifier sees which one the dealer used. Which maturity bucket gets a swap of exactly 2 or exactly 5 years? On $400 million of notional that is an $8 million difference. And is a negative net replacement cost floored at zero, as Basel does?",
+   "checked_by": "background / known",
    "lean_theorems": [],
-   "evidence": "[test]"
+   "files": []
   },
   {
    "id": 6,
    "section": "Margin compliance in zero knowledge",
-   "statement": "Per-trade signatures alone don't stop a dealer leaving a trade out. What does is the co-signed whole-book statement, in effect a signed 23.502 portfolio reconciliation. Remaining limits: signatures attest to data, not substance, so a co-signed $1 trade still proves (claim 5). A self-signed book under a fake counterparty key also proves, so verifiers need a key-to-LEI registry. Scope is 16 trades, 8 collateral items, and the table method only (not SIMM). Setup is phase 1 from the public PSE powers of tau plus a single demo phase-2 contribution.",
-   "checks": [
-    "test"
-   ],
+   "statement": "A proof also certifies the rule's defects. Adding one trade worth $1 to the dealer cuts required margin on one netting set from $177.5 million to $71 million and turns a failing book into a passing one. Counterparties can co-sign that trade, and the proof is still valid. Cryptography enforces the rule as written, so the rule needs fixing first.",
+   "checked_by": "tested",
    "lean_theorems": [],
-   "evidence": "[test] zk-margin/signed/scenarios/results.json"
+   "files": [
+    "zk-margin/scenarios/"
+   ]
   },
   {
    "id": 7,
    "section": "Year-end straddle planning",
-   "statement": "CLEAN-PLAN is weakly NP-hard with no straddles (Subset Sum).",
-   "checks": [
-    "Lean"
-   ],
+   "statement": "Even with no straddles, finding a clean plan is NP-hard, because choosing gains that add up exactly to C is the Subset Sum problem. This is the mild kind of hardness: a planner can solve it in time that grows with the dollar amounts. Machine-checked in Lean.",
+   "checked_by": "Lean",
    "lean_theorems": [
     "TaxNP.ss_correct"
    ],
-   "evidence": "[Lean] TaxNP.ss_correct"
+   "files": [
+    "lean/TaxNP.lean"
+   ]
   },
   {
    "id": 8,
    "section": "Year-end straddle planning",
-   "statement": "CLEAN-PLAN is strongly NP-hard because of §1092 (reduction from Clique). Each vertex is a long with gain B = |E|+K+1, each edge is a $1 loss leg offsetting both endpoints, and C = Bk − K with K = k(k−1)/2.",
-   "checks": [
-    "Lean"
-   ],
+   "statement": "The straddle rule makes it hard in the strong sense. Any graph can be written as a book of straddles: each vertex is a long position with the same large gain, and each edge is a $1 short leg that offsets the two longs at its ends. Because a $1 loss counts only if both its longs are closed, a clean plan exists exactly when the graph has a clique of a given size. All the dollar amounts stay small, so unless P = NP, no algorithm runs in time polynomial even in the dollar amounts. Machine-checked in Lean.",
+   "checked_by": "Lean",
    "lean_theorems": [
     "TaxNP.reduce_correct",
     "TaxNP.clique_correct"
    ],
-   "evidence": "[Lean] TaxNP.reduce_correct, TaxNP.clique_correct"
+   "files": [
+    "lean/TaxNP.lean",
+    "tax/check.py"
+   ]
   },
   {
    "id": 9,
    "section": "Year-end straddle planning",
-   "statement": "Drop the exact target (just minimize gain), and net recognized gain is submodular in the set of positions closed, so minimizing it takes polynomial time.",
-   "checks": [
-    "Lean"
-   ],
+   "statement": "Without the exact target, the problem is easy. Net recognized gain is submodular in the set of positions closed, so minimizing it takes polynomial time. The optimal plans are closed under union and intersection, so there is always a smallest and a largest optimal plan. Both properties are machine-checked in Lean. The step from submodularity to polynomial time relies on known algorithms and isn't formalized.",
+   "checked_by": "Lean (polynomial-time step cited)",
    "lean_theorems": [
-    "TaxNP.net_submodular"
+    "TaxNP.net_submodular",
+    "TaxNP.minimizers_lattice"
    ],
-   "evidence": "[Lean] TaxNP.net_submodular for submodularity. The step to polynomial time cites known algorithms and isn't formalized."
+   "files": [
+    "lean/TaxNP.lean"
+   ]
   },
   {
    "id": 10,
    "section": "Year-end straddle planning",
-   "statement": "Optimal uncapped plans are closed under union and intersection, so a smallest and a largest optimal plan exist.",
-   "checks": [
-    "Lean"
-   ],
-   "lean_theorems": [
-    "TaxNP.minimizers_lattice"
-   ],
-   "evidence": "[Lean] TaxNP.minimizers_lattice"
+   "statement": "§1092 doesn't say whether one dollar of open gain can defer several losses or only one. This was the first ambiguity in the derivatives post. Claims 7 to 9 come out the same under either reading.",
+   "checked_by": "search",
+   "lean_theorems": [],
+   "files": [
+    "tax/check.py"
+   ]
   },
   {
    "id": 11,
    "section": "Year-end straddle planning",
-   "statement": "Items 7 to 10 hold whether one dollar of open gain can defer several losses or only one.",
-   "checks": [
-    "search"
-   ],
+   "statement": "So the difficulty comes from the straddle graph combined with a hard target, such as an expiring carryover, the §1211(b) $3,000 limit or a bracket threshold. The straddle rules alone don't cause it.",
+   "checked_by": "background / known",
    "lean_theorems": [],
-   "evidence": "[search] check.py: 1,200 random graphs, all 7,605 (graph, k) pairs on 5 or fewer vertices"
+   "files": []
   },
   {
    "id": 12,
-   "section": "Year-end straddle planning",
-   "statement": "So hardness comes from the straddle graph plus a hard target (an expiring carryover, the §1211(b) $3,000 cap, bracket edges), not from §1092 alone.",
-   "checks": [
-    "paper"
-   ],
+   "section": "Cumulative voting and Chapter 11 class voting",
+   "statement": "A bloc of S shares can guarantee ℓ seats, against any votes by the rest and with ties broken against it, exactly when (k−ℓ+1)·⌊Sk/ℓ⌋ > (N−S)·k. That is the Droop quota, S > ℓN/(k+1), up to less than one share. The one-seat case is the textbook formula. Proved with the Z3 solver for all integers.",
+   "checked_by": "Z3",
    "lean_theorems": [],
-   "evidence": "[paper]"
+   "files": [
+    "voting/t1_guarantee.py"
+   ]
   },
   {
    "id": 13,
-   "section": "Year-end straddle planning",
-   "statement": "Not modeled: identified and mixed straddles, wash sales and short sales, §263(g).",
-   "checks": [
-    "reading"
-   ],
+   "section": "Cumulative voting and Chapter 11 class voting",
+   "statement": "Every strong equilibrium of cumulative voting satisfies EJR, and so PJR and JR. A strong equilibrium is a vote profile that no group of holders can jointly change so that every member gets more approved directors. The proof is short: a group owed ℓ seats but short of them could pool its votes under claim 12 and take them, so the profile wasn't an equilibrium. We found no statement of this in the literature. It also checked out in every strong equilibrium of the small elections we searched exhaustively, 2.37 million of them.",
+   "checked_by": "written proof + exhaustive search",
    "lean_theorems": [],
-   "evidence": "[reading]"
+   "files": [
+    "voting/t2_equilibria.py"
+   ]
   },
   {
    "id": 14,
    "section": "Cumulative voting and Chapter 11 class voting",
-   "statement": "A bloc of S shares guarantees ℓ seats, with ties broken against it, iff (k−ℓ+1)·⌊Sk/ℓ⌋ > (N−S)·k. This equals Droop (S > ℓN/(k+1)) up to less than one share.",
-   "checks": [
-    "Z3",
-    "search"
-   ],
+   "statement": "Without coordination, even JR fails. Holders who split their votes evenly over the candidates they like can leave half the company unrepresented (4 holders, 2 seats). This is a known weakness of that voting style. Ordinary Nash equilibria fail too: two allies with a third of the shares can each bullet-vote a different favorite and both lose, and neither can fix it alone (6 holders, 3 seats).",
+   "checked_by": "examples",
    "lean_theorems": [],
-   "evidence": "[Z3] + [search] N ≤ 300, k ≤ 12. t1_guarantee.py"
+   "files": [
+    "voting/t2c.py",
+    "voting/t3_vote_splitting.py"
+   ]
   },
   {
    "id": 15,
    "section": "Cumulative voting and Chapter 11 class voting",
-   "statement": "Every strong Nash equilibrium of cumulative voting satisfies EJR, and so PJR and JR.",
-   "checks": [
-    "paper",
-    "search"
-   ],
+   "statement": "Whether a strong equilibrium always exists is open. Every one of the 1,436 elections we searched had one.",
+   "checked_by": "background / known",
    "lean_theorems": [],
-   "evidence": "[paper] + [search] 0 violations in 2.37M strong equilibria. t2_equilibria.py"
+   "files": []
   },
   {
    "id": 16,
    "section": "Cumulative voting and Chapter 11 class voting",
-   "statement": "Sincere (equal-split) cumulative voting can fail JR: 4 holders, 2 seats.",
-   "checks": [
-    "search"
-   ],
+   "statement": "§141(k)(2) protects a cumulatively elected director from removal if the votes against removal would have been enough to elect them. The test runs one director at a time, so a bloc can protect more directors than it could elect. With 600 shares and 5 seats, a 150-share bloc can guarantee one seat, but it can protect two of its directors who are already seated. That is our reading of the text, not checked against case law.",
+   "checked_by": "reading of statute",
    "lean_theorems": [],
-   "evidence": "[search] t2c.py"
+   "files": []
   },
   {
    "id": 17,
    "section": "Cumulative voting and Chapter 11 class voting",
-   "statement": "A Nash equilibrium can fail JR even when everyone votes only for approved candidates and ties are broken either way: 6 holders, 3 seats.",
-   "checks": [
-    "search"
-   ],
+   "statement": "The Chapter 11 class test (at least two-thirds of the amount voted and more than half the number voting, under §1126(c)) is well behaved vote by vote. An extra yes never turns acceptance into rejection, a creditor never helps itself by abstaining, and merging two accepting classes gives an accepting class. Proved with the Z3 solver.",
+   "checked_by": "Z3",
    "lean_theorems": [],
-   "evidence": "[search] t3_vote_splitting.py"
+   "files": [
+    "voting/t6_chapter11.py"
+   ]
   },
   {
    "id": 18,
    "section": "Cumulative voting and Chapter 11 class voting",
-   "statement": "Open: does a strong equilibrium always exist? (Every one of 1,436 searched elections had one.)",
-   "checks": [],
+   "statement": "How claims are grouped can flip the outcome. A class with one creditor voting yes with 3 and one voting no with 1 fails on headcount. A class with two creditors voting yes with 3 in total and one voting no with 2 fails on amount. Merged, it is 6 of 9 by amount and 3 of 5 by number, and the class accepts.",
+   "checked_by": "Z3",
    "lean_theorems": [],
-   "evidence": ""
+   "files": [
+    "voting/t6_chapter11.py"
+   ]
   },
   {
    "id": 19,
    "section": "Cumulative voting and Chapter 11 class voting",
-   "statement": "§141(k)(2) is applied per director, so a bloc can block removal of more directors than it could elect. Example: 150 of 600 shares, 5 seats, guarantees 1 seat and protects 2.",
-   "checks": [
-    "reading"
-   ],
+   "statement": "Splitting one claim between two holders can also flip a class to acceptance, by adding to the headcount. The amount-only test for equity interests in §1126(d) can't be gamed this way.",
+   "checked_by": "Z3",
    "lean_theorems": [],
-   "evidence": "[reading]"
+   "files": [
+    "voting/t6_chapter11.py"
+   ]
   },
   {
    "id": 20,
    "section": "Cumulative voting and Chapter 11 class voting",
-   "statement": "§1126(c) (⅔ of amount and more than ½ of number, among votes cast) is monotone, has no no-show paradox, and is closed under merging accepting classes.",
-   "checks": [
-    "Z3"
-   ],
+   "statement": "No assignment of voting weights to claims, with a single quota, reproduces the §1126(c) test. Seven creditors with claims of 1, 1, 1, 1, 3, 3 and 5 are enough to show this, and seven is the fewest needed: every class of six or fewer (with claims from 1 to 9) can be reproduced by some weighting.",
+   "checked_by": "search",
    "lean_theorems": [],
-   "evidence": "[Z3] t6_chapter11.py"
+   "files": [
+    "voting/t6_chapter11.py"
+   ]
   },
   {
    "id": 21,
-   "section": "Cumulative voting and Chapter 11 class voting",
-   "statement": "Two rejecting classes can merge into an accepting one: {yes 3, no 1} + {two yes totaling 3, no 2} accepts at 6/9 and 3/5.",
-   "checks": [
-    "Z3"
-   ],
+   "section": "Fair division: Nash welfare, then EFX",
+   "statement": "Known: the split that maximizes Nash welfare is Pareto efficient and EF1, meaning any envy disappears once some single item is removed from the envied lot (Caragiannis et al. 2016). When every value takes one of two levels it is also EFX, meaning envy disappears whichever item is removed (Amanatidis et al. 2021).",
+   "checked_by": "background / known",
    "lean_theorems": [],
-   "evidence": "[Z3]"
+   "files": []
   },
   {
    "id": 22,
-   "section": "Cumulative voting and Chapter 11 class voting",
-   "statement": "Splitting one claim can flip a class to accept. The amount-only §1126(d) test can't be gamed this way.",
-   "checks": [
-    "Z3"
-   ],
+   "section": "Fair division: Nash welfare, then EFX",
+   "statement": "Known, from 2026: EFX can be impossible when items interact (three parties, eight items). For additive values it is proved for four parties and up to nine items, and open beyond. EFX and Pareto efficiency can be incompatible (four parties, eight items), so insisting on EFX must sometimes cost Nash welfare.",
+   "checked_by": "background / known",
    "lean_theorems": [],
-   "evidence": "[Z3]"
+   "files": []
   },
   {
    "id": 23,
-   "section": "Cumulative voting and Chapter 11 class voting",
-   "statement": "§1126(c) is not a weighted voting game. Claims {1,1,1,1,3,3,5} are a witness, and 7 creditors is the minimum among claims 1–9.",
-   "checks": [
-    "search"
-   ],
-   "lean_theorems": [],
-   "evidence": "[search]"
-  },
-  {
-   "id": 24,
    "section": "Fair division: Nash welfare, then EFX",
-   "statement": "Known: max-NW is EF1 and Pareto optimal (Caragiannis et al. 2016). It is EFX when values take two levels (Amanatidis et al. 2021).",
-   "checks": [],
-   "lean_theorems": [],
-   "evidence": ""
-  },
-  {
-   "id": 25,
-   "section": "Fair division: Nash welfare, then EFX",
-   "statement": "Known (2026): EFX can fail for submodular values (3×8). For additive values it holds with 4 parties and up to 9 items (open from 10). EFX and Pareto optimality can be incompatible for additive values (4 parties, 8 items). EFX fails for additive chores.",
-   "checks": [],
-   "lean_theorems": [],
-   "evidence": ""
-  },
-  {
-   "id": 26,
-   "section": "Fair division: Nash welfare, then EFX",
-   "statement": "For n = 2, every allocation X has a complete EFX allocation with NW product ≥ ½·product(X). So EFX keeps ≥ 1/√2 ≈ 0.707 of max NW, and the bound is tight: a family of instances approaches it, and in one 4-item instance every EFX split has at most 0.502 of the max product. This uses strong EFX (EFX₀, with zero-valued items counted). Possibly folklore.",
-   "checks": [
-    "Lean"
-   ],
+   "statement": "How much? With two parties, for any split there is an EFX split whose Nash product is at least half as large. So EFX keeps at least 1/√2, about 71%, of the maximum Nash welfare, and examples come arbitrarily close to that bound. Machine-checked in Lean, for the strong form of EFX in which items a party values at zero also count. This may well be folklore, but we didn't find it written down.",
+   "checked_by": "Lean",
    "lean_theorems": [
     "EFXNash.two_party_efx_half_nash",
     "EFXNash.tight_instance"
    ],
-   "evidence": "[Lean] EFXNash.two_party_efx_half_nash, EFXNash.tight_instance"
+   "files": [
+    "lean/EFXNash.lean"
+   ]
   },
   {
-   "id": 27,
+   "id": 24,
    "section": "Fair division: Nash welfare, then EFX",
-   "statement": "Same question for more parties, unproved. The worst Nash-product ratios found are ½ for 2 parties (claim 26), 0.251 for 3 (5 items, NW kept 0.631) and ¼ for 4 (NW kept 0.707, 6–9 items). Every 4-party worst case was the 3-party one plus a bystander holding one item. So the data read ½, about ¼, ¼. Whether 4 or more parties can do worse than ¼ is open, and local search may simply miss harder structures. For comparison, if a few items may be left out, an EFX split keeping half of max NW always exists (Caragiannis, Gravin and Huang 2019).",
-   "checks": [
-    "search"
-   ],
+   "statement": "With more parties we have only search results. The worst cases found keep 0.251 of the maximum Nash product with three parties and 0.25 with four. Every four-party worst case was the three-party one plus a bystander holding a single item. Whether four or more parties can do worse is open, and local search may miss harder cases. For comparison, if a few items may be left undistributed, some EFX split always keeps half the maximum Nash welfare (Caragiannis, Gravin and Huang 2019).",
+   "checked_by": "heuristic search",
    "lean_theorems": [],
-   "evidence": "[search] efx/nashprice.py, heuristic, about 1 h of random-restart and seeded runs"
-  },
-  {
-   "id": 28,
-   "section": "Fair division: Nash welfare, then EFX",
-   "statement": "No additive EFX counterexample was found. The exact search re-proved 3×≤7 and stalled at 4×8 (6,300+ cuts). The 4×10 local search's best margin was 1.4%. Nothing new.",
-   "checks": [
-    "search"
-   ],
-   "lean_theorems": [],
-   "evidence": "[search] efx/smt_cegar.py, efx/hunt.py"
+   "files": [
+    "efx/nashprice.py",
+    "efx/logs/nash_price_dec8_pm/"
+   ]
   }
  ]
 }
