@@ -130,7 +130,7 @@
   <li id="c8">The straddle rule makes it hard in the strong sense. Any graph can be written as a book of straddles: each vertex is a long position with the same large gain, and each edge is a $1 short leg that offsets the two longs at its ends. Because a $1 loss counts only if both its longs are closed, a clean plan exists exactly when the graph has a clique of a given size. All the dollar amounts stay small, so unless P = NP, no algorithm runs in time polynomial even in the dollar amounts. Machine-checked in Lean.</li>
   <li id="c9">Without the exact target, the problem is easy. Net recognized gain is submodular in the set of positions closed, so minimizing it takes polynomial time. The optimal plans are closed under union and intersection, so there is always a smallest and a largest optimal plan. Both properties are machine-checked in Lean. The step from submodularity to polynomial time relies on known algorithms and isn't formalized.</li>
   <li id="c10">§1092 doesn't say whether one dollar of open gain can defer several losses or only one. This was the first ambiguity in the derivatives post. Claims 7 to 9 come out the same under either reading.</li>
-  <li id="c11">So the difficulty comes from the straddle graph combined with a hard target, such as an expiring carryover, the §1211(b) $3,000 limit or a bracket threshold. The straddle rules alone don't cause it.</li>
+  <li id="c11">So the difficulty comes from the straddle graph combined with a hard target, such as an expiring carryover, the §1211(b) $3,000 limit or a bracket threshold. The straddle rules alone don't cause it. The model doesn't yet cover identified or mixed straddles, wash sales, short sales or §263(g).</li>
 </ol>
 
 <h2>C. Cumulative voting and Chapter 11 class voting</h2>
