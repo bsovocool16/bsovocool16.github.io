@@ -1,0 +1,23 @@
+{
+ "_note": "Made-up netting set, same economics as ../../scenarios.py book. Field names follow the shape of an ISDA CDM TradeState (trade identifier, parties, product economic terms) but heavily simplified.",
+ "nettingSet": {"id": "NS-DEALER-HF1-2026", "party1": {"lei": "DEALERLEI000000000001", "role": "covered swap entity"}, "party2": {"lei": "HEDGEFUNDLEI00000002", "role": "financial end user"}},
+ "asOfDate": "2026-12-08",
+ "trades": [
+  {"tradeIdentifier": {"issuer": "DEALERLEI000000000001", "uti": "UTI-IRS-10Y-0001"}, "product": {"assetClass": "InterestRate", "description": "10y USD IRS"}, "economicTerms": {"terminationDate": "2036-12-05", "notional": {"amount": 900000000, "currency": "USD"}}, "valuation": {"replacementCost": -8200000}},
+  {"tradeIdentifier": {"issuer": "DEALERLEI000000000001", "uti": "UTI-IRS-18M-0002"}, "product": {"assetClass": "InterestRate", "description": "18m SOFR swap"}, "economicTerms": {"terminationDate": "2028-06-08", "notional": {"amount": 1200000000, "currency": "USD"}}, "valuation": {"replacementCost": 3100000}},
+  {"tradeIdentifier": {"issuer": "DEALERLEI000000000001", "uti": "UTI-IRS-5Y-0003"}, "product": {"assetClass": "InterestRate", "description": "5y IRS, exactly at bucket boundary"}, "economicTerms": {"terminationDate": "2031-12-07", "notional": {"amount": 400000000, "currency": "USD"}}, "valuation": {"replacementCost": 6900000}},
+  {"tradeIdentifier": {"issuer": "DEALERLEI000000000001", "uti": "UTI-CDX-5Y-0004"}, "product": {"assetClass": "Credit", "description": "5y CDX"}, "economicTerms": {"terminationDate": "2031-12-07", "notional": {"amount": 250000000, "currency": "USD"}}, "valuation": {"replacementCost": -2400000}},
+  {"tradeIdentifier": {"issuer": "DEALERLEI000000000001", "uti": "UTI-CDS-3Y-0005"}, "product": {"assetClass": "Credit", "description": "3y single-name CDS"}, "economicTerms": {"terminationDate": "2029-12-07", "notional": {"amount": 120000000, "currency": "USD"}}, "valuation": {"replacementCost": 1800000}},
+  {"tradeIdentifier": {"issuer": "DEALERLEI000000000001", "uti": "UTI-FXF-3M-0006"}, "product": {"assetClass": "ForeignExchange", "description": "3m EURUSD forward"}, "economicTerms": {"terminationDate": "2027-03-08", "notional": {"amount": 600000000, "currency": "USD"}}, "valuation": {"replacementCost": -5500000}},
+  {"tradeIdentifier": {"issuer": "DEALERLEI000000000001", "uti": "UTI-XCCY-7Y-0007"}, "product": {"assetClass": "CrossCurrency", "description": "7y USD/JPY cross-currency swap"}, "economicTerms": {"terminationDate": "2033-12-06", "notional": {"amount": 300000000, "currency": "USD"}}, "valuation": {"replacementCost": 9700000}},
+  {"tradeIdentifier": {"issuer": "DEALERLEI000000000001", "uti": "UTI-EQTRS-1Y-0008"}, "product": {"assetClass": "Equity", "description": "1y equity TRS"}, "economicTerms": {"terminationDate": "2027-12-08", "notional": {"amount": 150000000, "currency": "USD"}}, "valuation": {"replacementCost": -3300000}},
+  {"tradeIdentifier": {"issuer": "DEALERLEI000000000001", "uti": "UTI-OIL-6M-0009"}, "product": {"assetClass": "Commodity", "description": "6m oil swap"}, "economicTerms": {"terminationDate": "2027-06-06", "notional": {"amount": 80000000, "currency": "USD"}}, "valuation": {"replacementCost": 2200000}}
+ ],
+ "custody": {"accountId": "CUST-SEG-HF1-77", "custodian": "Third-party custodian (23.157 segregated account)",
+  "positions": [
+   {"type": "Cash", "description": "USD cash", "residualMaturityDays": 0, "currencyMismatch": false, "marketValue": 20000000},
+   {"type": "GovernmentDebt", "description": "6y US Treasuries", "residualMaturityDays": 2190, "currencyMismatch": false, "marketValue": 25000000},
+   {"type": "GovernmentDebt", "description": "13m Bunds (EUR)", "residualMaturityDays": 400, "currencyMismatch": true, "marketValue": 15000000},
+   {"type": "EquitySP500", "description": "S&P 500 stocks", "residualMaturityDays": 0, "currencyMismatch": false, "marketValue": 20000000}
+  ]}
+}

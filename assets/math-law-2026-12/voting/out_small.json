@@ -1,0 +1,58 @@
+{
+ "grid": "small",
+ "stats": {
+  "instances": 378,
+  "profiles": 335664,
+  "nash": 127442,
+  "strong": 113147,
+  "instances_without_SNE": 0,
+  "T4_violations": 0,
+  "SNE_droop_ell2_violations": 0
+ },
+ "examples": {
+  "T3_nash_fails_JR": {
+   "shares": [
+    1,
+    1,
+    1
+   ],
+   "seats": 2,
+   "approvals": [
+    [
+     "a"
+    ],
+    [
+     "c"
+    ],
+    [
+     "c"
+    ]
+   ],
+   "votes": [
+    [
+     0,
+     2,
+     0
+    ],
+    [
+     2,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     0
+    ]
+   ],
+   "winners": [
+    "a",
+    "b"
+   ],
+   "unrepresented_group": [
+    1,
+    2
+   ]
+  }
+ }
+}
